@@ -1,0 +1,766 @@
+{
+  "schema_version": 1,
+  "model_id": "ch10-topic-92f5cb2cde8fa581",
+  "before": {
+    "captured_at": "2026-11-13T07:00:31.931372+00:00",
+    "configured_model_id": "ch10-topic-92f5cb2cde8fa581",
+    "enabled": true,
+    "summary": {
+      "total_questions": 31,
+      "classified_questions": 0,
+      "pending_questions": 31,
+      "label_assignments": 0,
+      "counts": [
+        {
+          "label": "退换货",
+          "count": 0
+        },
+        {
+          "label": "物流",
+          "count": 0
+        },
+        {
+          "label": "尺码",
+          "count": 0
+        },
+        {
+          "label": "发票",
+          "count": 0
+        },
+        {
+          "label": "质量问题",
+          "count": 0
+        },
+        {
+          "label": "运费",
+          "count": 0
+        },
+        {
+          "label": "优惠活动",
+          "count": 0
+        },
+        {
+          "label": "价保",
+          "count": 0
+        },
+        {
+          "label": "支付",
+          "count": 0
+        },
+        {
+          "label": "订单修改",
+          "count": 0
+        },
+        {
+          "label": "库存补货",
+          "count": 0
+        },
+        {
+          "label": "商品信息",
+          "count": 0
+        },
+        {
+          "label": "保修维修",
+          "count": 0
+        },
+        {
+          "label": "账号",
+          "count": 0
+        },
+        {
+          "label": "会员积分",
+          "count": 0
+        },
+        {
+          "label": "评价",
+          "count": 0
+        },
+        {
+          "label": "其他",
+          "count": 0
+        }
+      ],
+      "last_classified_at": null
+    },
+    "active_model_id": "ch10-topic-92f5cb2cde8fa581",
+    "service_ready": true,
+    "topic_rows": 0,
+    "distinct_question_ids": 0,
+    "questions": [
+      {
+        "question_id": 44,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "8240f1655bf92ba26ab9d33f07dcd7f9e23f197a1925921afacde6c65e111e04",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 45,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "7095e07bef5e5df172e083078c87dc0a44c3cd8201bdfb901aaba296762ed993",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 46,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "9d78760d31fc3a6761133b5d7da51330468cb526315e8741e9e5bbe26c1c12a4",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 47,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "29aad5baf57c0aeddc80297ae3a0aacd04c8cabdb1f14955f5cf66aa8a50eb76",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 48,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "e8d73470f55f15b58452a6eb2cf6dedb5e2ba6d3c4e555616f306b2207c843e2",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 49,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "5560fd99a6715a17039804404af5aa928dc680c2c7cb42af7c088ae360c906e1",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 50,
+        "source": "retrieval_low_conf",
+        "origin": "unknown",
+        "raw_sha256": "1be3ef113002dc6e40e45a5dff858276488d6336a18db1d3f42e7b09931fdad8",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 51,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "164cbe96b8e324f5a2e17b1e6ff08a45f6c500191fb7322e3777c23ef7403900",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 52,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 53,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "8240f1655bf92ba26ab9d33f07dcd7f9e23f197a1925921afacde6c65e111e04",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 54,
+        "source": "user_feedback",
+        "origin": "known_script_test",
+        "raw_sha256": "8240f1655bf92ba26ab9d33f07dcd7f9e23f197a1925921afacde6c65e111e04",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 56,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 57,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 59,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "2219cde5f1dd0bf3295016205ee7309cb890870885b1cd937f0e0a57a8fbe9ab",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 60,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "2b9559df972c339ac9fe71a92994023dbed9e74a1d7a70ac68ce86ec7246cb9d",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 61,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 62,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "aa1fae3180e6a042ab6049a57a8627b1523f5542dc2c4f70f6ea7b76699d557d",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 63,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 64,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "5875186bc157fafee8ac4bcd78c84b466fae746f9dbb57fec37b9e887a2cdd38",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 65,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2f90e4d7dc2b3017a3e431d423929ffb48546c9d4eb1301fb51e0875b3cb39c4",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 66,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "a5879b9bb6c6304e4d24f7bd5c6c4b235d9653ddd68a4afa27ead980e7907433",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 67,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 68,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "f58b5c7ff90fb5f34d6813b1f5fc716061130120ea34d2be063d8b80d55c5ec8",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 69,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "e79276f37da5164f037b53fb854cb3aec726e3ff5afc4a937ee24e30b168a3c7",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 70,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 71,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "a5b3ccbf66880826274caf8c3bbda1c58acdd6355ffa205a038c09a92166b836",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 72,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "7b8c6fc3ce4def7792726216872a5b4ef4111148f947ae4b56fac6033001faae",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 73,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 74,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "a5b3ccbf66880826274caf8c3bbda1c58acdd6355ffa205a038c09a92166b836",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 75,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "7f48952b77e32ed0e4470b0c70c3d71ea3e6c049a41f265c47de1a8e6965e84b",
+        "labels": null,
+        "classified_at": null
+      },
+      {
+        "question_id": 76,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "3816c45a3b6bad7780e663a348365886a8082a743ee9d8584b2f0fff32e1a49b",
+        "labels": null,
+        "classified_at": null
+      }
+    ],
+    "batch_jobs": [
+      {
+        "job_id": 40,
+        "status": "queued",
+        "attempts": 0,
+        "error_class": null
+      }
+    ]
+  },
+  "worker_runs": [
+    {
+      "processed": true,
+      "elapsed_ms": 735.432
+    }
+  ],
+  "after": {
+    "captured_at": "2026-11-13T07:00:32.765654+00:00",
+    "configured_model_id": "ch10-topic-92f5cb2cde8fa581",
+    "enabled": true,
+    "summary": {
+      "total_questions": 31,
+      "classified_questions": 31,
+      "pending_questions": 0,
+      "label_assignments": 33,
+      "counts": [
+        {
+          "label": "退换货",
+          "count": 17
+        },
+        {
+          "label": "物流",
+          "count": 2
+        },
+        {
+          "label": "尺码",
+          "count": 2
+        },
+        {
+          "label": "发票",
+          "count": 0
+        },
+        {
+          "label": "质量问题",
+          "count": 0
+        },
+        {
+          "label": "运费",
+          "count": 0
+        },
+        {
+          "label": "优惠活动",
+          "count": 0
+        },
+        {
+          "label": "价保",
+          "count": 0
+        },
+        {
+          "label": "支付",
+          "count": 0
+        },
+        {
+          "label": "订单修改",
+          "count": 2
+        },
+        {
+          "label": "库存补货",
+          "count": 0
+        },
+        {
+          "label": "商品信息",
+          "count": 4
+        },
+        {
+          "label": "保修维修",
+          "count": 4
+        },
+        {
+          "label": "账号",
+          "count": 0
+        },
+        {
+          "label": "会员积分",
+          "count": 0
+        },
+        {
+          "label": "评价",
+          "count": 0
+        },
+        {
+          "label": "其他",
+          "count": 2
+        }
+      ],
+      "last_classified_at": "2026-11-13 07:00:33"
+    },
+    "active_model_id": "ch10-topic-92f5cb2cde8fa581",
+    "service_ready": true,
+    "topic_rows": 31,
+    "distinct_question_ids": 31,
+    "questions": [
+      {
+        "question_id": 44,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "8240f1655bf92ba26ab9d33f07dcd7f9e23f197a1925921afacde6c65e111e04",
+        "labels": [
+          "保修维修"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 45,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "7095e07bef5e5df172e083078c87dc0a44c3cd8201bdfb901aaba296762ed993",
+        "labels": [
+          "保修维修"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 46,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "9d78760d31fc3a6761133b5d7da51330468cb526315e8741e9e5bbe26c1c12a4",
+        "labels": [
+          "其他"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 47,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "29aad5baf57c0aeddc80297ae3a0aacd04c8cabdb1f14955f5cf66aa8a50eb76",
+        "labels": [
+          "其他"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 48,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "e8d73470f55f15b58452a6eb2cf6dedb5e2ba6d3c4e555616f306b2207c843e2",
+        "labels": [
+          "尺码"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 49,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "5560fd99a6715a17039804404af5aa928dc680c2c7cb42af7c088ae360c906e1",
+        "labels": [
+          "尺码"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 50,
+        "source": "retrieval_low_conf",
+        "origin": "unknown",
+        "raw_sha256": "1be3ef113002dc6e40e45a5dff858276488d6336a18db1d3f42e7b09931fdad8",
+        "labels": [
+          "物流"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 51,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "164cbe96b8e324f5a2e17b1e6ff08a45f6c500191fb7322e3777c23ef7403900",
+        "labels": [
+          "物流"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 52,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": [
+          "商品信息"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 53,
+        "source": "retrieval_low_conf",
+        "origin": "known_script_test",
+        "raw_sha256": "8240f1655bf92ba26ab9d33f07dcd7f9e23f197a1925921afacde6c65e111e04",
+        "labels": [
+          "保修维修"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 54,
+        "source": "user_feedback",
+        "origin": "known_script_test",
+        "raw_sha256": "8240f1655bf92ba26ab9d33f07dcd7f9e23f197a1925921afacde6c65e111e04",
+        "labels": [
+          "保修维修"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 56,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": [
+          "商品信息"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 57,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": [
+          "商品信息"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 59,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "2219cde5f1dd0bf3295016205ee7309cb890870885b1cd937f0e0a57a8fbe9ab",
+        "labels": [
+          "退换货",
+          "订单修改"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 60,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "2b9559df972c339ac9fe71a92994023dbed9e74a1d7a70ac68ce86ec7246cb9d",
+        "labels": [
+          "退换货",
+          "订单修改"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 61,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 62,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "aa1fae3180e6a042ab6049a57a8627b1523f5542dc2c4f70f6ea7b76699d557d",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 63,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "2a32198f89c31350088fb09119a16c3359a31ff1595ab711701640e1be9c9d48",
+        "labels": [
+          "商品信息"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 64,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "5875186bc157fafee8ac4bcd78c84b466fae746f9dbb57fec37b9e887a2cdd38",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 65,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "2f90e4d7dc2b3017a3e431d423929ffb48546c9d4eb1301fb51e0875b3cb39c4",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 66,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "a5879b9bb6c6304e4d24f7bd5c6c4b235d9653ddd68a4afa27ead980e7907433",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 67,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 68,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "f58b5c7ff90fb5f34d6813b1f5fc716061130120ea34d2be063d8b80d55c5ec8",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 69,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "e79276f37da5164f037b53fb854cb3aec726e3ff5afc4a937ee24e30b168a3c7",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 70,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 71,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "a5b3ccbf66880826274caf8c3bbda1c58acdd6355ffa205a038c09a92166b836",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 72,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "7b8c6fc3ce4def7792726216872a5b4ef4111148f947ae4b56fac6033001faae",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 73,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "986afbc3f7f2377128ad8212d22c6ab8a5c05127131dee7a27c2fd9b6fe09192",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 74,
+        "source": "self_check",
+        "origin": "unknown",
+        "raw_sha256": "a5b3ccbf66880826274caf8c3bbda1c58acdd6355ffa205a038c09a92166b836",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 75,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "7f48952b77e32ed0e4470b0c70c3d71ea3e6c049a41f265c47de1a8e6965e84b",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      },
+      {
+        "question_id": 76,
+        "source": "self_check",
+        "origin": "known_script_test",
+        "raw_sha256": "3816c45a3b6bad7780e663a348365886a8082a743ee9d8584b2f0fff32e1a49b",
+        "labels": [
+          "退换货"
+        ],
+        "classified_at": "2026-11-13T07:00:33"
+      }
+    ],
+    "batch_jobs": [
+      {
+        "job_id": 40,
+        "status": "succeeded",
+        "attempts": 1,
+        "error_class": null
+      }
+    ]
+  },
+  "repeat_run_processed": false,
+  "repeat_run_topic_rows": 31,
+  "idempotent": true,
+  "raw_hashes_preserved": true
+}

@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "source": "self_hosted_langfuse",
+  "generated_at": "2026-11-12T06:52:24.455059+00:00",
+  "range": {
+    "from": "2026-11-05T06:51:15+00:00",
+    "to": "2026-11-12T06:51:15+00:00"
+  },
+  "items": [],
+  "summary": {
+    "requests": 0,
+    "llm_calls": 0,
+    "total_tokens": 0,
+    "intent_count": 0,
+    "highest_intent": null,
+    "highest_label": null,
+    "cost": 0
+  }
+}

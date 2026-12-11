@@ -1,0 +1,4 @@
+{"id":"default_window_twenty_turns","kind":"default_window","visitor_id":"visitor-demo","session_id":"ctx-default-001","turns":20,"expected":{"summary_segments":0,"compression":"none","history_budget":5650}}
+{"id":"demo_budget_cascade","kind":"budget_cascade","visitor_id":"visitor-demo","session_id":"ctx-demo-001","turns":24,"expected":{"history_budget":5650,"layer1_budget":3954,"layer2_budget":1695,"summary_required":true,"follow_up_contains":"ORD-CH07-001"}}
+{"id":"visitor_a_session","kind":"visitor_isolation","visitor_id":"visitor-a","session_id":"ctx-a-001","first_question":"我的订单 ORD-CH07-001 到哪了","expected":{"visible_to":["visitor-a"],"hidden_from":["visitor-b"]}}
+{"id":"visitor_b_session","kind":"visitor_isolation","visitor_id":"visitor-b","session_id":"ctx-b-001","first_question":"退货政策是什么","expected":{"visible_to":["visitor-b"],"hidden_from":["visitor-a"]}}

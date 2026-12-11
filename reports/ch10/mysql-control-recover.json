@@ -1,0 +1,11 @@
+{
+  "job_id": 44,
+  "processed_in_fresh_process": true,
+  "job_status": "succeeded",
+  "attempts": 2,
+  "classified_fixture_ids": [
+    79,
+    80
+  ],
+  "lease_recovery_passed": true
+}

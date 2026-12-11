@@ -1,0 +1,6 @@
+{"text":"猫窝买大了想退","expected_labels":["退换货","尺码"],"original_labels":null}
+{"text":"猫爬架坏了要修","expected_labels":["质量问题","保修维修"],"original_labels":null}
+{"text":"运费谁付","expected_labels":["运费"],"original_labels":null}
+{"text":"昨天买贵了能补差价吗","expected_labels":["价保"],"original_labels":null}
+{"text":"怎么领优惠券","expected_labels":["优惠活动"],"original_labels":null}
+{"text":"帮我转人工，顺便开发票","expected_labels":["发票","其他"],"original_labels":null}

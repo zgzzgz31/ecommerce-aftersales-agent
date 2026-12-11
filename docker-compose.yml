@@ -1,0 +1,315 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mewhelp_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: mewhelp
+      MYSQL_USER: mewhelp_user
+      MYSQL_PASSWORD: mewhelp_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.18
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls=http://0.0.0.0:2379 --data-dir /etcd
+    environment:
+      ALLOW_NONE_AUTHENTICATION: "yes"
+      ETCD_UNSUPPORTED_ARCH: arm64
+    volumes:
+      - etcd_data:/etcd
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    command: minio server /minio_data
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    volumes:
+      - minio_data:/minio_data
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  milvus-standalone:
+    image: milvusdb/milvus:v3.0.0
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    volumes:
+      - milvus_data:/var/lib/milvus
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    depends_on:
+      etcd:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  logistics-mcp:
+    build:
+      context: .
+      dockerfile: mcp_servers/Dockerfile
+    container_name: mewhelp_logistics_mcp
+    command: ["python", "-m", "mcp_servers.logistics_server"]
+    ports:
+      - "9101:9101"
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "python", "-m", "mcp_servers.healthcheck", "http://localhost:9101/mcp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  after-sales-mcp:
+    build:
+      context: .
+      dockerfile: mcp_servers/Dockerfile
+    container_name: mewhelp_after_sales_mcp
+    command: ["python", "-m", "mcp_servers.after_sales_server"]
+    ports:
+      - "9102:9102"
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "python", "-m", "mcp_servers.healthcheck", "http://localhost:9102/mcp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  langfuse-postgres:
+    image: postgres:17.6-alpine
+    environment:
+      POSTGRES_DB: ${LANGFUSE_DB_NAME:-langfuse}
+      POSTGRES_USER: ${LANGFUSE_DB_USER:?Set LANGFUSE_DB_USER}
+      POSTGRES_PASSWORD: ${LANGFUSE_DB_PASSWORD:?Set LANGFUSE_DB_PASSWORD}
+    volumes:
+      - langfuse_postgres_data:/var/lib/postgresql/data
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LANGFUSE_DB_USER:?Set LANGFUSE_DB_USER} -d ${LANGFUSE_DB_NAME:-langfuse}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  langfuse-clickhouse:
+    image: clickhouse/clickhouse-server:25.12.3.21-alpine
+    environment:
+      CLICKHOUSE_DB: default
+      CLICKHOUSE_USER: ${LANGFUSE_CLICKHOUSE_USER:?Set LANGFUSE_CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${LANGFUSE_CLICKHOUSE_PASSWORD:?Set LANGFUSE_CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - langfuse_clickhouse_data:/var/lib/clickhouse
+      - langfuse_clickhouse_logs:/var/log/clickhouse-server
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--user", "${LANGFUSE_CLICKHOUSE_USER:?Set LANGFUSE_CLICKHOUSE_USER}", "--password", "${LANGFUSE_CLICKHOUSE_PASSWORD:?Set LANGFUSE_CLICKHOUSE_PASSWORD}", "--query", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  langfuse-redis:
+    image: redis:7.2.11-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - langfuse_redis_data:/data
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  langfuse-minio:
+    # The pinned 2025 tag is unavailable through the configured registry mirror.
+    # This local image is already available and is compatible with Langfuse when
+    # the legacy DeleteObjects checksum setting is enabled below.
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID}
+      MINIO_ROOT_PASSWORD: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY}
+    volumes:
+      - langfuse_minio_data:/data
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  langfuse-minio-create-bucket:
+    image: minio/mc:latest
+    depends_on:
+      langfuse-minio:
+        condition: service_healthy
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - mc alias set langfuse http://langfuse-minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}" && mc mb --ignore-existing langfuse/langfuse
+    environment:
+      MINIO_ROOT_USER: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID}
+      MINIO_ROOT_PASSWORD: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY}
+    networks:
+      - mewhelp_network
+
+  langfuse-web:
+    image: langfuse/langfuse:4
+    environment: &langfuse_environment
+      DATABASE_URL: postgresql://${LANGFUSE_DB_USER:?Set LANGFUSE_DB_USER}:${LANGFUSE_DB_PASSWORD:?Set LANGFUSE_DB_PASSWORD}@langfuse-postgres:5432/${LANGFUSE_DB_NAME:-langfuse}
+      NEXTAUTH_URL: ${LANGFUSE_NEXTAUTH_URL:-http://localhost:3000}
+      NEXTAUTH_SECRET: ${LANGFUSE_NEXTAUTH_SECRET:?Set LANGFUSE_NEXTAUTH_SECRET}
+      SALT: ${LANGFUSE_SALT:?Set LANGFUSE_SALT}
+      ENCRYPTION_KEY: ${LANGFUSE_ENCRYPTION_KEY:?Set LANGFUSE_ENCRYPTION_KEY}
+      CLICKHOUSE_MIGRATION_URL: clickhouse://langfuse-clickhouse:9000
+      CLICKHOUSE_URL: http://langfuse-clickhouse:8123
+      CLICKHOUSE_USER: ${LANGFUSE_CLICKHOUSE_USER:?Set LANGFUSE_CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${LANGFUSE_CLICKHOUSE_PASSWORD:?Set LANGFUSE_CLICKHOUSE_PASSWORD}
+      CLICKHOUSE_CLUSTER_ENABLED: "false"
+      REDIS_CONNECTION_STRING: redis://langfuse-redis:6379
+      LANGFUSE_S3_EVENT_UPLOAD_BUCKET: langfuse
+      LANGFUSE_S3_EVENT_UPLOAD_REGION: ${LANGFUSE_S3_REGION:-us-east-1}
+      LANGFUSE_S3_EVENT_UPLOAD_ACCESS_KEY_ID: ${LANGFUSE_S3_ACCESS_KEY_ID:?Set LANGFUSE_S3_ACCESS_KEY_ID}
+      LANGFUSE_S3_EVENT_UPLOAD_SECRET_ACCESS_KEY: ${LANGFUSE_S3_SECRET_ACCESS_KEY:?Set LANGFUSE_S3_SECRET_ACCESS_KEY}
+      LANGFUSE_S3_EVENT_UPLOAD_ENDPOINT: http://langfuse-minio:9000
+      LANGFUSE_S3_EVENT_UPLOAD_FORCE_PATH_STYLE: "true"
+      LANGFUSE_S3_DELETE_OBJECTS_CHECKSUM_ALGORITHM: MD5
+      TELEMETRY_ENABLED: "false"
+    ports:
+      - "3000:3000"
+    depends_on:
+      langfuse-postgres:
+        condition: service_healthy
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+      langfuse-minio-create-bucket:
+        condition: service_completed_successfully
+    networks:
+      - mewhelp_network
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://'+require('os').hostname()+':3000/api/public/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+  langfuse-worker:
+    image: langfuse/langfuse-worker:4
+    environment: *langfuse_environment
+    depends_on:
+      langfuse-postgres:
+        condition: service_healthy
+      langfuse-clickhouse:
+        condition: service_healthy
+      langfuse-redis:
+        condition: service_healthy
+      langfuse-minio-create-bucket:
+        condition: service_completed_successfully
+    networks:
+      - mewhelp_network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mewhelp_app
+    environment: &app_environment
+      DATABASE_URL: mysql+aiomysql://mewhelp_user:mewhelp_pass@mysql:3306/mewhelp
+      OPENAI_API_BASE: ${OPENAI_API_BASE:-http://host.docker.internal:9999/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-test-key}
+      MODEL_NAME: ${MODEL_NAME:-test-model}
+      KNOWLEDGE_RUNTIME_URL: ${KNOWLEDGE_RUNTIME_URL:-http://host.docker.internal:8010}
+      MCP_LOGISTICS_URL: ${MCP_LOGISTICS_URL:-http://logistics-mcp:9101/mcp}
+      MCP_AFTER_SALES_URL: ${MCP_AFTER_SALES_URL:-http://after-sales-mcp:9102/mcp}
+      LANGFUSE_ENABLED: ${LANGFUSE_ENABLED:-false}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-http://langfuse-web:3000}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    ports:
+      - "8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      logistics-mcp:
+        condition: service_healthy
+      after-sales-mcp:
+        condition: service_healthy
+    networks:
+      - mewhelp_network
+    volumes:
+      - .:/app
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mewhelp_worker
+    command: ["python", "-m", "app.worker"]
+    environment: *app_environment
+    depends_on:
+      mysql:
+        condition: service_healthy
+      logistics-mcp:
+        condition: service_healthy
+      after-sales-mcp:
+        condition: service_healthy
+    networks:
+      - mewhelp_network
+    volumes:
+      - .:/app
+    deploy:
+      replicas: 1
+
+volumes:
+  mysql_data:
+  etcd_data:
+  minio_data:
+  milvus_data:
+  langfuse_postgres_data:
+  langfuse_clickhouse_data:
+  langfuse_clickhouse_logs:
+  langfuse_redis_data:
+  langfuse_minio_data:
+
+networks:
+  mewhelp_network:
+    driver: bridge

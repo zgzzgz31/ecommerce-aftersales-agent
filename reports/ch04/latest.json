@@ -1,0 +1,6403 @@
+{
+  "schema_version": 1,
+  "run_id": "20261112T161621Z",
+  "started_at": "2026-11-12T16:00:01.532595Z",
+  "completed_at": "2026-11-12T16:16:21.284963Z",
+  "dataset_path": "evals/ch04/retrieval-v1.jsonl",
+  "dataset_sha256": "b4010bc901a17e67b1e6f66a1bcdb9ba6d65db54d4885697ca0cf9939f2daef8",
+  "models": {
+    "embedding": "BAAI/bge-m3",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "llm": "deepseek-flash",
+    "judge": "deepseek-flash"
+  },
+  "calibration": {
+    "threshold": 0.07977812767593385,
+    "min_answerable_recall": 0.9,
+    "candidates": [
+      {
+        "threshold": 1.619659940666215e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.628207077739211e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6290380130767465e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6345437431737534e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6360143498057935e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6426696183196884e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.642971989540719e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6431051758665685e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.649998556141894e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6757452833070912e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.676394232842352e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6822380777916694e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6829232449553056e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.683000283534423e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6832571042682813e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6907687366461403e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6936913440496753e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.696457211553874e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.6984078295756555e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.7127113682762853e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.719042436593517e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.7290998204781947e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.845154692764534e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 1.846416789071358e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 2.050109985704879e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 2.0634753953835863e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 2.115127589174901e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.1,
+        "eligible": true
+      },
+      {
+        "threshold": 2.15478588637196e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.2,
+        "eligible": true
+      },
+      {
+        "threshold": 2.3035466050787218e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.2,
+        "eligible": true
+      },
+      {
+        "threshold": 2.3626045458408326e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.2,
+        "eligible": true
+      },
+      {
+        "threshold": 2.4128298672444033e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 2.92335422718646e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 2.9732001325257086e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 3.122489112318204e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 3.160494202222106e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 3.418017284253218e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 3.4699215698297346e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 4.0356460930648716e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 4.2726400383913304e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 4.281523593246061e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 4.529676284787367e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 4.820578251732355e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 4.9628657621124954e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 4.9909055984752275e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 5.080434475360845e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 5.116012962460845e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.3,
+        "eligible": true
+      },
+      {
+        "threshold": 5.2332654587910575e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 5.7692844499160505e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 6.335564451624961e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 6.791452144406183e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 6.988123123209337e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 7.144789661794143e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 7.387413449820799e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 7.415624706122701e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 7.697004319592237e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 8.046064624181104e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 8.163391125661836e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 8.546328858677243e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 8.843766518230996e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 8.975881770676114e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.4,
+        "eligible": true
+      },
+      {
+        "threshold": 9.592552691017257e-05,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00010075242501752259,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00010263852497576603,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00010875712614797819,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0001134504293899511,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00012062709398330758,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00012101615971090492,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00013926561607134543,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00014076908311423404,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00015271415988825078,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.5,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0001565193148717504,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00016425090754313524,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00017399747175860598,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00017495923401114754,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00019440843626090904,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00021675846951544765,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00022513561152004747,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00022581839746196026,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00022625201400248215,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00023272121980941825,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00024451426687809925,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00024903608414387547,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0002590460927557374,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00029650529912770825,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0003032288591760132,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00030333815635229797,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0003094123167481424,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0003226702110062789,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0003267502537834232,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0003329996016719765,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0003585313041543079,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0003651156228561416,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00036905041331056947,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00038464614554262444,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00038709438005218974,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.000421573280972906,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0004245993468372795,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0004320075306186538,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00044667138306404597,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0004695052088861036,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00047175321819933837,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0004957452408839961,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0004970919292343856,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0005539131163947806,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0005671751200735264,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0005961259295040191,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0006675692303262198,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.000668676849869118,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0006975512960193249,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0007164395593789693,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0007266481594250127,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0007313451353883395,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0007570598941740349,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0007625514776252845,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.00076818790578674,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.000781657656455343,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0008196750964508047,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0008241420029864063,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0008514243910423421,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0008678494830381155,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0009240769286498321,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.6,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0009343962010561053,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0009452862166081132,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0009531688750235288,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.000991267848673055,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0010034703787596417,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0010683627531607935,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.001069389678603864,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.001085578730237706,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0011201969669198668,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0012580251449617428,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.001474449034922409,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0017143730374714102,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0017366664115553954,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0018180825272848002,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.001883521134884458,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0018976758734867282,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0020294171651546187,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0020809695816287398,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.002315805821940235,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.002756064968995567,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.002896395208931979,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0030250697330319997,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.003126881232610578,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0031668279392784407,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.003207774242741588,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0032415326624918865,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.003935375458308768,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.004448745013054663,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.004670016245926184,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.005166093783882159,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.005441137853750217,
+        "answerable_recall": 0.925,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0060932780929466015,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.006699511298746611,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.007083726039381802,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.007533834326212896,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.008006470233402806,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.008150437457058481,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.008460230512250772,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.008809614119430206,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.009568414900788648,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.009909107550494222,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.009960695664199878,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.010621007529806027,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0158478747302591,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.015857903055411054,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.019550761733639274,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.02188820256306908,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.023596003831939917,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.025185806462248717,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.025977872590815018,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.026724825156405146,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.027585090364847277,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.028026641442896835,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.02878069450193583,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.029560689535473708,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.029960885080206643,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.030476610886393356,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.031752134807701816,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.7,
+        "eligible": true
+      },
+      {
+        "threshold": 0.03230094622793309,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.03353656999954418,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.03508494759701332,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.03770664966260068,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.03891993715267657,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.03961459507725264,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0488257910293791,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0532359891402271,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.05349331212735999,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.05587076141085185,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.05829129369787105,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.061153544948522674,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.06810093368816728,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.07284508708915649,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.8,
+        "eligible": true
+      },
+      {
+        "threshold": 0.07977812767593385,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.0799111653798652,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.09083048015053471,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.10536002444589988,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.10603517575160129,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.11068878356923524,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.1121573946557491,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.11375339907189289,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.1453856138695605,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.16766962991382936,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.16910145643255922,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.19742205461667875,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.19836385136333665,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.20341990826646048,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.2053751006557162,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.21841717171619007,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.22225043995021548,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.2229536067635271,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.23265886551547604,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.2550571659746424,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.2585679809666219,
+        "answerable_recall": 0.9,
+        "unknown_rejection_rate": 0.9,
+        "eligible": true
+      },
+      {
+        "threshold": 0.2642860568502889,
+        "answerable_recall": 0.875,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.26733743521488884,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.28090045142396786,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.2918829917471988,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.3050370746739002,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.3125594399241057,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.3139755887580487,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.31866296216374845,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.35128423753195315,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.3779234808768563,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.41421416233639546,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.4222322205809893,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.43604298016656784,
+        "answerable_recall": 0.85,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.4509935429285805,
+        "answerable_recall": 0.825,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.5549465843594587,
+        "answerable_recall": 0.825,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.5682521185504736,
+        "answerable_recall": 0.825,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.5845990614653062,
+        "answerable_recall": 0.825,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.6104607257708379,
+        "answerable_recall": 0.8,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.6222526590742898,
+        "answerable_recall": 0.8,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.6471741192398947,
+        "answerable_recall": 0.775,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.6574098471778324,
+        "answerable_recall": 0.75,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.668986759036982,
+        "answerable_recall": 0.75,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.6983918557342086,
+        "answerable_recall": 0.75,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.7016215461176942,
+        "answerable_recall": 0.725,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.732243937408585,
+        "answerable_recall": 0.7,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.7383275039659448,
+        "answerable_recall": 0.675,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.7772173900303475,
+        "answerable_recall": 0.65,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.8019485879273929,
+        "answerable_recall": 0.65,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.8020380910365981,
+        "answerable_recall": 0.65,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.8398120990994167,
+        "answerable_recall": 0.625,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.8695670848575927,
+        "answerable_recall": 0.6,
+        "unknown_rejection_rate": 0.9,
+        "eligible": false
+      },
+      {
+        "threshold": 0.8890069723879012,
+        "answerable_recall": 0.6,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9060015975795558,
+        "answerable_recall": 0.575,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9194014005047054,
+        "answerable_recall": 0.575,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9305394812088004,
+        "answerable_recall": 0.55,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9419996280441804,
+        "answerable_recall": 0.55,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9438365209690145,
+        "answerable_recall": 0.525,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.952666606620049,
+        "answerable_recall": 0.5,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9543962943932911,
+        "answerable_recall": 0.5,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9657186446351217,
+        "answerable_recall": 0.475,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9733163275768276,
+        "answerable_recall": 0.45,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9742037007775122,
+        "answerable_recall": 0.425,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9754363971024076,
+        "answerable_recall": 0.4,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9763689145393663,
+        "answerable_recall": 0.375,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.983705610483906,
+        "answerable_recall": 0.35,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9879374271405388,
+        "answerable_recall": 0.325,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9884228282903229,
+        "answerable_recall": 0.325,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.98944342635606,
+        "answerable_recall": 0.3,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9925014197184397,
+        "answerable_recall": 0.275,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9936207528678515,
+        "answerable_recall": 0.275,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9940853659871178,
+        "answerable_recall": 0.275,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9950931928765583,
+        "answerable_recall": 0.25,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9960854255494729,
+        "answerable_recall": 0.25,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9961580839911073,
+        "answerable_recall": 0.25,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9963376505898836,
+        "answerable_recall": 0.225,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9972687253575823,
+        "answerable_recall": 0.225,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9975943380410084,
+        "answerable_recall": 0.2,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.998314533567589,
+        "answerable_recall": 0.2,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9984494342666967,
+        "answerable_recall": 0.2,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9984837863473962,
+        "answerable_recall": 0.175,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9985413410605403,
+        "answerable_recall": 0.15,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9989681592977478,
+        "answerable_recall": 0.125,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9992037243028764,
+        "answerable_recall": 0.1,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.99928518799839,
+        "answerable_recall": 0.075,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9992988964574501,
+        "answerable_recall": 0.05,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      },
+      {
+        "threshold": 0.9993815439304062,
+        "answerable_recall": 0.025,
+        "unknown_rejection_rate": 1.0,
+        "eligible": false
+      }
+    ]
+  },
+  "strategies": {
+    "dense": {
+      "overall": {
+        "case_count": 50,
+        "retrieval_case_count": 40,
+        "answerable_case_count": 40,
+        "unknown_case_count": 10,
+        "recall_at_1": 0.7,
+        "recall_at_5": 0.9125,
+        "recall_at_10": 0.925,
+        "mrr_at_10": 0.8708333333333333,
+        "answer_coverage": 0.925,
+        "unknown_refusal_rate": 0.9,
+        "faithfulness": 0.88
+      },
+      "buckets": {
+        "A_policy": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.6,
+          "recall_at_5": 0.8,
+          "recall_at_10": 0.8,
+          "mrr_at_10": 0.6833333333333333,
+          "answer_coverage": 0.8,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.7
+        },
+        "B_model": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.95,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 1.0
+        },
+        "C_colloquial": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.8,
+          "recall_at_5": 0.9,
+          "recall_at_10": 0.9,
+          "mrr_at_10": 0.85,
+          "answer_coverage": 0.9,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.8
+        },
+        "D_unknown": {
+          "case_count": 10,
+          "retrieval_case_count": 0,
+          "answerable_case_count": 0,
+          "unknown_case_count": 10,
+          "recall_at_1": null,
+          "recall_at_5": null,
+          "recall_at_10": null,
+          "mrr_at_10": null,
+          "answer_coverage": null,
+          "unknown_refusal_rate": 0.9,
+          "faithfulness": 1.0
+        },
+        "E_multi": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.45,
+          "recall_at_5": 0.95,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 0.95,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.9
+        }
+      },
+      "difficulties": {
+        "easy": {
+          "case_count": 15,
+          "retrieval_case_count": 12,
+          "answerable_case_count": 12,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.6666666666666666,
+          "recall_at_5": 0.9166666666666666,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "answer_coverage": 0.9166666666666666,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.9333333333333333
+        },
+        "hard": {
+          "case_count": 16,
+          "retrieval_case_count": 13,
+          "answerable_case_count": 13,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.7307692307692307,
+          "recall_at_5": 0.9230769230769231,
+          "recall_at_10": 0.9230769230769231,
+          "mrr_at_10": 0.8846153846153846,
+          "answer_coverage": 0.9230769230769231,
+          "unknown_refusal_rate": 0.6666666666666666,
+          "faithfulness": 0.875
+        },
+        "medium": {
+          "case_count": 19,
+          "retrieval_case_count": 15,
+          "answerable_case_count": 15,
+          "unknown_case_count": 4,
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.9,
+          "recall_at_10": 0.9333333333333333,
+          "mrr_at_10": 0.888888888888889,
+          "answer_coverage": 0.9333333333333333,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.8421052631578947
+        }
+      }
+    },
+    "bm25": {
+      "overall": {
+        "case_count": 50,
+        "retrieval_case_count": 40,
+        "answerable_case_count": 40,
+        "unknown_case_count": 10,
+        "recall_at_1": 0.7125,
+        "recall_at_5": 0.9,
+        "recall_at_10": 0.9,
+        "mrr_at_10": 0.8666666666666666,
+        "answer_coverage": 0.9,
+        "unknown_refusal_rate": 0.9,
+        "faithfulness": 0.88
+      },
+      "buckets": {
+        "A_policy": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.8,
+          "recall_at_10": 0.8,
+          "mrr_at_10": 0.7333333333333333,
+          "answer_coverage": 0.8,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.7
+        },
+        "B_model": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.95,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 1.0
+        },
+        "C_colloquial": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.8,
+          "recall_at_10": 0.8,
+          "mrr_at_10": 0.7333333333333333,
+          "answer_coverage": 0.8,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.8
+        },
+        "D_unknown": {
+          "case_count": 10,
+          "retrieval_case_count": 0,
+          "answerable_case_count": 0,
+          "unknown_case_count": 10,
+          "recall_at_1": null,
+          "recall_at_5": null,
+          "recall_at_10": null,
+          "mrr_at_10": null,
+          "answer_coverage": null,
+          "unknown_refusal_rate": 0.9,
+          "faithfulness": 0.9
+        },
+        "E_multi": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.5,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 1.0
+        }
+      },
+      "difficulties": {
+        "easy": {
+          "case_count": 15,
+          "retrieval_case_count": 12,
+          "answerable_case_count": 12,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.6666666666666666,
+          "recall_at_5": 0.9166666666666666,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.8055555555555555,
+          "answer_coverage": 0.9166666666666666,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.8666666666666667
+        },
+        "hard": {
+          "case_count": 16,
+          "retrieval_case_count": 13,
+          "answerable_case_count": 13,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.6923076923076923,
+          "recall_at_5": 0.8461538461538461,
+          "recall_at_10": 0.8461538461538461,
+          "mrr_at_10": 0.8461538461538461,
+          "answer_coverage": 0.8461538461538461,
+          "unknown_refusal_rate": 0.6666666666666666,
+          "faithfulness": 0.8125
+        },
+        "medium": {
+          "case_count": 19,
+          "retrieval_case_count": 15,
+          "answerable_case_count": 15,
+          "unknown_case_count": 4,
+          "recall_at_1": 0.7666666666666667,
+          "recall_at_5": 0.9333333333333333,
+          "recall_at_10": 0.9333333333333333,
+          "mrr_at_10": 0.9333333333333333,
+          "answer_coverage": 0.9333333333333333,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.9473684210526315
+        }
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "case_count": 50,
+        "retrieval_case_count": 40,
+        "answerable_case_count": 40,
+        "unknown_case_count": 10,
+        "recall_at_1": 0.7125,
+        "recall_at_5": 0.925,
+        "recall_at_10": 0.925,
+        "mrr_at_10": 0.8875,
+        "answer_coverage": 0.925,
+        "unknown_refusal_rate": 0.9,
+        "faithfulness": 0.88
+      },
+      "buckets": {
+        "A_policy": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.8,
+          "recall_at_10": 0.8,
+          "mrr_at_10": 0.75,
+          "answer_coverage": 0.8,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.8
+        },
+        "B_model": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.95,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 1.0
+        },
+        "C_colloquial": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.9,
+          "recall_at_10": 0.9,
+          "mrr_at_10": 0.8,
+          "answer_coverage": 0.9,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.7
+        },
+        "D_unknown": {
+          "case_count": 10,
+          "retrieval_case_count": 0,
+          "answerable_case_count": 0,
+          "unknown_case_count": 10,
+          "recall_at_1": null,
+          "recall_at_5": null,
+          "recall_at_10": null,
+          "mrr_at_10": null,
+          "answer_coverage": null,
+          "unknown_refusal_rate": 0.9,
+          "faithfulness": 0.9
+        },
+        "E_multi": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.5,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 1.0
+        }
+      },
+      "difficulties": {
+        "easy": {
+          "case_count": 15,
+          "retrieval_case_count": 12,
+          "answerable_case_count": 12,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.6666666666666666,
+          "recall_at_5": 0.9166666666666666,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.8333333333333334,
+          "answer_coverage": 0.9166666666666666,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.9333333333333333
+        },
+        "hard": {
+          "case_count": 16,
+          "retrieval_case_count": 13,
+          "answerable_case_count": 13,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.6923076923076923,
+          "recall_at_5": 0.9230769230769231,
+          "recall_at_10": 0.9230769230769231,
+          "mrr_at_10": 0.8846153846153846,
+          "answer_coverage": 0.9230769230769231,
+          "unknown_refusal_rate": 0.6666666666666666,
+          "faithfulness": 0.875
+        },
+        "medium": {
+          "case_count": 19,
+          "retrieval_case_count": 15,
+          "answerable_case_count": 15,
+          "unknown_case_count": 4,
+          "recall_at_1": 0.7666666666666667,
+          "recall_at_5": 0.9333333333333333,
+          "recall_at_10": 0.9333333333333333,
+          "mrr_at_10": 0.9333333333333333,
+          "answer_coverage": 0.9333333333333333,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.8421052631578947
+        }
+      }
+    },
+    "hybrid_rerank": {
+      "overall": {
+        "case_count": 50,
+        "retrieval_case_count": 40,
+        "answerable_case_count": 40,
+        "unknown_case_count": 10,
+        "recall_at_1": 0.7625,
+        "recall_at_5": 0.9125,
+        "recall_at_10": 0.925,
+        "mrr_at_10": 0.9083333333333334,
+        "answer_coverage": 0.875,
+        "unknown_refusal_rate": 1.0,
+        "faithfulness": 0.88
+      },
+      "buckets": {
+        "A_policy": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.7,
+          "recall_at_5": 0.8,
+          "recall_at_10": 0.8,
+          "mrr_at_10": 0.7333333333333333,
+          "answer_coverage": 0.7,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.7
+        },
+        "B_model": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.95,
+          "recall_at_5": 1.0,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 1.0
+        },
+        "C_colloquial": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.9,
+          "recall_at_5": 0.9,
+          "recall_at_10": 0.9,
+          "mrr_at_10": 0.9,
+          "answer_coverage": 0.8,
+          "unknown_refusal_rate": null,
+          "faithfulness": 0.7
+        },
+        "D_unknown": {
+          "case_count": 10,
+          "retrieval_case_count": 0,
+          "answerable_case_count": 0,
+          "unknown_case_count": 10,
+          "recall_at_1": null,
+          "recall_at_5": null,
+          "recall_at_10": null,
+          "mrr_at_10": null,
+          "answer_coverage": null,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 1.0
+        },
+        "E_multi": {
+          "case_count": 10,
+          "retrieval_case_count": 10,
+          "answerable_case_count": 10,
+          "unknown_case_count": 0,
+          "recall_at_1": 0.5,
+          "recall_at_5": 0.95,
+          "recall_at_10": 1.0,
+          "mrr_at_10": 1.0,
+          "answer_coverage": 1.0,
+          "unknown_refusal_rate": null,
+          "faithfulness": 1.0
+        }
+      },
+      "difficulties": {
+        "easy": {
+          "case_count": 15,
+          "retrieval_case_count": 12,
+          "answerable_case_count": 12,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.75,
+          "recall_at_5": 0.9166666666666666,
+          "recall_at_10": 0.9166666666666666,
+          "mrr_at_10": 0.8611111111111112,
+          "answer_coverage": 0.9166666666666666,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.9333333333333333
+        },
+        "hard": {
+          "case_count": 16,
+          "retrieval_case_count": 13,
+          "answerable_case_count": 13,
+          "unknown_case_count": 3,
+          "recall_at_1": 0.7692307692307693,
+          "recall_at_5": 0.9230769230769231,
+          "recall_at_10": 0.9230769230769231,
+          "mrr_at_10": 0.9230769230769231,
+          "answer_coverage": 0.8461538461538461,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.875
+        },
+        "medium": {
+          "case_count": 19,
+          "retrieval_case_count": 15,
+          "answerable_case_count": 15,
+          "unknown_case_count": 4,
+          "recall_at_1": 0.7666666666666667,
+          "recall_at_5": 0.9,
+          "recall_at_10": 0.9333333333333333,
+          "mrr_at_10": 0.9333333333333333,
+          "answer_coverage": 0.8666666666666667,
+          "unknown_refusal_rate": 1.0,
+          "faithfulness": 0.8421052631578947
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "A01",
+      "bucket": "A_policy",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        3
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            4,
+            3,
+            5,
+            8,
+            16,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.7498255372047424,
+            0.7160665988922119,
+            0.7029281258583069,
+            0.6747446060180664,
+            0.6635780930519104,
+            0.4788406491279602,
+            0.46970993280410767
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            16,
+            4,
+            3,
+            5,
+            8
+          ],
+          "retrieved_scores": [
+            12.502975463867188,
+            9.05086898803711,
+            8.074790954589844,
+            7.001952171325684,
+            1.400390386581421
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            4,
+            3,
+            16,
+            5,
+            8,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.032522473484277725,
+            0.0320020467042923,
+            0.03177805617451668,
+            0.0314980149269104,
+            0.03100961446762085,
+            0.01515151560306549,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            5,
+            4,
+            3,
+            8,
+            16,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.8398120990994167,
+            0.7772173900303475,
+            0.6574098471778324,
+            0.2550571659746424,
+            0.03770664966260068,
+            0.0008678494830381155,
+            0.0006975512960193249
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A02",
+      "bucket": "A_policy",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        3
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            16,
+            4,
+            3,
+            8,
+            5,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.7085850238800049,
+            0.6991454362869263,
+            0.6787171959877014,
+            0.6569458246231079,
+            0.6473515033721924,
+            0.5637968182563782,
+            0.5286968946456909
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            3,
+            7,
+            16,
+            8,
+            4,
+            6,
+            5
+          ],
+          "retrieved_scores": [
+            18.177528381347656,
+            10.624927520751953,
+            8.83925724029541,
+            7.273473739624023,
+            6.462189674377441,
+            6.094980716705322,
+            5.415580749511719
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            3,
+            16,
+            4,
+            7,
+            8,
+            5,
+            6
+          ],
+          "retrieved_scores": [
+            0.03226646035909653,
+            0.03226646035909653,
+            0.03151364624500275,
+            0.03128054738044739,
+            0.03125,
+            0.03030998818576336,
+            0.03007688745856285
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            3,
+            4,
+            16,
+            5,
+            8,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.732243937408585,
+            0.31866296216374845,
+            0.3139755887580487,
+            0.22225043995021548,
+            0.11375339907189289,
+            0.025977872590815018,
+            0.025185806462248717
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A03",
+      "bucket": "A_policy",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        4
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            4,
+            8,
+            16,
+            3,
+            5,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.6542316675186157,
+            0.6281675100326538,
+            0.5961195230484009,
+            0.5691490173339844,
+            0.551750659942627,
+            0.5500818490982056,
+            0.465535968542099
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            4,
+            8,
+            6,
+            16,
+            3,
+            7,
+            5
+          ],
+          "retrieved_scores": [
+            25.91630744934082,
+            16.361469268798828,
+            10.98154067993164,
+            9.292677879333496,
+            7.730548858642578,
+            7.449225425720215,
+            7.023250579833984
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            4,
+            8,
+            16,
+            3,
+            6,
+            5,
+            7
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0314980149269104,
+            0.03100961446762085,
+            0.03079839050769806,
+            0.03030998818576336,
+            0.03030303120613098
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            4,
+            16,
+            7,
+            8,
+            3,
+            5,
+            6
+          ],
+          "retrieved_scores": [
+            0.8890069723879012,
+            0.2918829917471988,
+            0.03891993715267657,
+            0.028026641442896835,
+            0.02188820256306908,
+            0.008460230512250772,
+            0.0006675692303262198
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A04",
+      "bucket": "A_policy",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        5
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            5,
+            4,
+            16,
+            3,
+            8,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.7873212099075317,
+            0.6972416043281555,
+            0.6369590759277344,
+            0.6327458024024963,
+            0.57461017370224,
+            0.5644469261169434,
+            0.4984241724014282
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            5,
+            16
+          ],
+          "retrieved_scores": [
+            29.814071655273438,
+            16.827430725097656
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            4,
+            3,
+            8,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.0320020467042923,
+            0.016129031777381897,
+            0.015625,
+            0.015384615398943424,
+            0.01515151560306549,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            5,
+            4,
+            3,
+            16,
+            8,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.9754363971024076,
+            0.4222322205809893,
+            0.1121573946557491,
+            0.0799111653798652,
+            0.008006470233402806,
+            0.0009343962010561053,
+            0.00029650529912770825
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A05",
+      "bucket": "A_policy",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        6
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            12,
+            10,
+            9,
+            11
+          ],
+          "retrieved_scores": [
+            0.5339948534965515,
+            0.5240646004676819,
+            0.5139268040657043,
+            0.49857062101364136
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            9,
+            10
+          ],
+          "retrieved_scores": [
+            4.502858638763428,
+            2.066967010498047
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            9,
+            10,
+            12,
+            11
+          ],
+          "retrieved_scores": [
+            0.03226646035909653,
+            0.032258063554763794,
+            0.016393441706895828,
+            0.015625
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            12,
+            10,
+            9,
+            11
+          ],
+          "retrieved_scores": [
+            0.0008241420029864063,
+            0.0004695052088861036,
+            0.0003651156228561416,
+            5.080434475360845e-05
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A06",
+      "bucket": "A_policy",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        6
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.5809780955314636,
+            0.566865861415863
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A07",
+      "bucket": "A_policy",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        7
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            7,
+            6,
+            1,
+            4,
+            16,
+            12,
+            5,
+            8,
+            2,
+            10
+          ],
+          "retrieved_scores": [
+            0.7542990446090698,
+            0.4893469214439392,
+            0.4569447636604309,
+            0.45221057534217834,
+            0.451566606760025,
+            0.4428841471672058,
+            0.43702250719070435,
+            0.430966854095459,
+            0.4298786520957947,
+            0.4251699149608612
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            7,
+            8,
+            16,
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            40.7864990234375,
+            9.267714500427246,
+            4.780828952789307,
+            1.2312049865722656,
+            1.2167943716049194,
+            1.2027171850204468
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            7,
+            16,
+            8,
+            13,
+            15,
+            14,
+            6,
+            1,
+            4,
+            12
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.03125763311982155,
+            0.03083491325378418,
+            0.028958333656191826,
+            0.028665028512477875,
+            0.02854251116514206,
+            0.016129031777381897,
+            0.01587301678955555,
+            0.015625,
+            0.01515151560306549
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            7,
+            16,
+            12,
+            6,
+            5,
+            4,
+            3,
+            8,
+            9,
+            14
+          ],
+          "retrieved_scores": [
+            0.9657186446351217,
+            0.0012580251449617428,
+            0.00010263852497576603,
+            9.592552691017257e-05,
+            7.144789661794143e-05,
+            6.791452144406183e-05,
+            6.335564451624961e-05,
+            5.7692844499160505e-05,
+            4.2726400383913304e-05,
+            3.4699215698297346e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A08",
+      "bucket": "A_policy",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        8
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            8,
+            4,
+            3,
+            5,
+            16,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.7575571537017822,
+            0.5253099799156189,
+            0.4988362193107605,
+            0.4674956500530243,
+            0.4266785681247711,
+            0.3944818377494812,
+            0.3872170150279999
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            8,
+            7,
+            16
+          ],
+          "retrieved_scores": [
+            61.25641632080078,
+            10.710932731628418,
+            1.083409309387207
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            8,
+            7,
+            16,
+            4,
+            3,
+            5,
+            6
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.03128054738044739,
+            0.03125763311982155,
+            0.016129031777381897,
+            0.01587301678955555,
+            0.015625,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            8,
+            4,
+            3,
+            5,
+            16,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.9194014005047054,
+            0.002315805821940235,
+            0.0018976758734867282,
+            0.0018180825272848002,
+            0.00047175321819933837,
+            4.9628657621124954e-05,
+            3.122489112318204e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A09",
+      "bucket": "A_policy",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        8
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            8,
+            4,
+            3,
+            16,
+            5,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.7416864633560181,
+            0.6745527982711792,
+            0.6249642968177795,
+            0.6159624457359314,
+            0.5717955827713013,
+            0.4982490539550781,
+            0.4720892906188965
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            8,
+            4,
+            7,
+            3,
+            5,
+            6,
+            16
+          ],
+          "retrieved_scores": [
+            67.48971557617188,
+            17.47991180419922,
+            14.793241500854492,
+            6.160999298095703,
+            5.3303446769714355,
+            5.3303446769714355,
+            2.543848991394043
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            8,
+            4,
+            3,
+            7,
+            5,
+            16,
+            6
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0314980149269104,
+            0.03102453239262104,
+            0.03076923079788685,
+            0.03055037185549736,
+            0.03007688745856285
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            8,
+            4,
+            3,
+            16,
+            5,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.9733163275768276,
+            0.5682521185504736,
+            0.07977812767593385,
+            0.0532359891402271,
+            0.029960885080206643,
+            0.005166093783882159,
+            0.004670016245926184
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "A10",
+      "bucket": "A_policy",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        1
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.6205969452857971,
+            0.4898919463157654
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            52.160919189453125,
+            1.9745241403579712
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.7016215461176942,
+            0.006699511298746611
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B01",
+      "bucket": "B_model",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        13
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.7751737833023071,
+            0.7429583668708801,
+            0.697115957736969
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            34.12950897216797,
+            33.828243255615234,
+            19.769432067871094
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.9992037243028764,
+            0.9960854255494729,
+            0.35128423753195315
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B02",
+      "bucket": "B_model",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        13
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.6781160831451416,
+            0.647828221321106,
+            0.6118372082710266
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            27.303607940673828,
+            27.06259536743164,
+            15.815545082092285
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.9940853659871178,
+            0.9925014197184397,
+            0.23265886551547604
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B03",
+      "bucket": "B_model",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        13
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.7182869911193848,
+            0.6922237873077393,
+            0.6429511904716492
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            25.579267501831055,
+            25.358436584472656,
+            14.131101608276367
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.9985413410605403,
+            0.9950931928765583,
+            0.19836385136333665
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B04",
+      "bucket": "B_model",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        14
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.7733181715011597,
+            0.7520666122436523,
+            0.6683050990104675
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            53.68301773071289,
+            36.43489074707031,
+            22.038875579833984
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.99928518799839,
+            0.9975943380410084,
+            0.26733743521488884
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B05",
+      "bucket": "B_model",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        14
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.7054671049118042,
+            0.6898704767227173,
+            0.619810163974762
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            66.73316955566406,
+            49.64857482910156,
+            37.26941680908203
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.9984837863473962,
+            0.9879374271405388,
+            0.41421416233639546
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B06",
+      "bucket": "B_model",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        14
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.7389811277389526,
+            0.7083523273468018,
+            0.6274532079696655
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            49.69158935546875,
+            32.40516662597656,
+            18.08498764038086
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.9989681592977478,
+            0.9963376505898836,
+            0.2229536067635271
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B07",
+      "bucket": "B_model",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        15
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.7645605802536011,
+            0.7055623531341553,
+            0.6696778535842896
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            40.56890869140625,
+            23.597270965576172,
+            23.365453720092773
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.9992988964574501,
+            0.3779234808768563,
+            0.3050370746739002
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B08",
+      "bucket": "B_model",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        15
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.6829447150230408,
+            0.6127539873123169,
+            0.5732024908065796
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            39.46946716308594,
+            22.453968048095703,
+            22.244407653808594
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.9972687253575823,
+            0.2053751006557162,
+            0.1453856138695605
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B09",
+      "bucket": "B_model",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        15
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.7107849717140198,
+            0.6450085639953613,
+            0.615157961845398
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            28.075576782226562,
+            14.39453125,
+            14.261552810668945
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            0.9984494342666967,
+            0.3125594399241057,
+            0.21841717171619007
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "B10",
+      "bucket": "B_model",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        13,
+        14
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.7322579026222229,
+            0.7068630456924438,
+            0.6103333830833435
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            61.36256408691406,
+            48.97966003417969,
+            26.133743286132812
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.9993815439304062,
+            0.998314533567589,
+            0.16766962991382936
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C01",
+      "bucket": "C_colloquial",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        1
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.7194914817810059,
+            0.48746854066848755
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            5.198342323303223,
+            1.9745241403579712
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.2642860568502889,
+            0.0032415326624918865
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C02",
+      "bucket": "C_colloquial",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        1
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.6693165302276611,
+            0.520209789276123
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            1
+          ],
+          "retrieved_scores": [
+            15.706661224365234
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.016129031777381897
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            0.6471741192398947,
+            0.004448745013054663
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C03",
+      "bucket": "C_colloquial",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        3
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            4,
+            3,
+            16,
+            5,
+            8,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.7764630913734436,
+            0.7666882276535034,
+            0.7134301066398621,
+            0.7041950225830078,
+            0.6631731986999512,
+            0.5789167284965515,
+            0.5558980107307434
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            7,
+            16,
+            3,
+            4,
+            5,
+            8
+          ],
+          "retrieved_scores": [
+            6.997413635253906,
+            6.965995788574219,
+            6.056093215942383,
+            5.7257080078125,
+            4.201170921325684,
+            4.039376258850098
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            4,
+            3,
+            16,
+            7,
+            5,
+            8,
+            6
+          ],
+          "retrieved_scores": [
+            0.03201844170689583,
+            0.0320020467042923,
+            0.0320020467042923,
+            0.03154495730996132,
+            0.03100961446762085,
+            0.03053613007068634,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            3,
+            4,
+            5,
+            8,
+            16,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.9438365209690145,
+            0.9060015975795558,
+            0.10536002444589988,
+            0.06810093368816728,
+            0.015857903055411054,
+            0.007533834326212896,
+            0.007083726039381802
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C04",
+      "bucket": "C_colloquial",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        5
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            5,
+            4,
+            16,
+            3,
+            6,
+            8,
+            7
+          ],
+          "retrieved_scores": [
+            0.7777873277664185,
+            0.6885704398155212,
+            0.636207103729248,
+            0.6260725259780884,
+            0.5727298855781555,
+            0.5679820775985718,
+            0.5056889653205872
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            5,
+            16
+          ],
+          "retrieved_scores": [
+            16.272693634033203,
+            8.89883041381836
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            4,
+            3,
+            6,
+            8,
+            7
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.0320020467042923,
+            0.016129031777381897,
+            0.015625,
+            0.015384615398943424,
+            0.01515151560306549,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            5,
+            4,
+            16,
+            3,
+            8,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.9763689145393663,
+            0.20341990826646048,
+            0.16910145643255922,
+            0.019550761733639274,
+            0.0031668279392784407,
+            0.001069389678603864,
+            0.0005671751200735264
+          ],
+          "refused": false,
+          "faithful": false
+        }
+      }
+    },
+    {
+      "case_id": "C05",
+      "bucket": "C_colloquial",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        2
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.7102751135826111,
+            0.5752425193786621
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            6.4497480392456055,
+            4.133934020996094
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.8020380910365981,
+            0.003207774242741588
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C06",
+      "bucket": "C_colloquial",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        6
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.6005556583404541,
+            0.5590011477470398
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C07",
+      "bucket": "C_colloquial",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        7
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            7,
+            6,
+            1,
+            16,
+            4,
+            5,
+            10,
+            9,
+            3,
+            2
+          ],
+          "retrieved_scores": [
+            0.7611764669418335,
+            0.4922161102294922,
+            0.48132044076919556,
+            0.47213760018348694,
+            0.4624937176704407,
+            0.4565168023109436,
+            0.4508060812950134,
+            0.4501597285270691,
+            0.44012272357940674,
+            0.43937206268310547
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            7,
+            8,
+            16,
+            6,
+            3
+          ],
+          "retrieved_scores": [
+            30.565937042236328,
+            6.059063911437988,
+            3.387446403503418,
+            1.8938097953796387,
+            1.5414211750030518
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            7,
+            6,
+            16,
+            3,
+            8,
+            1,
+            4,
+            5,
+            10,
+            9
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.0317540317773819,
+            0.0314980149269104,
+            0.029877368360757828,
+            0.02964254468679428,
+            0.01587301678955555,
+            0.015384615398943424,
+            0.01515151560306549,
+            0.014925372786819935,
+            0.014705882407724857
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            7,
+            16,
+            12,
+            5,
+            6,
+            3,
+            4,
+            9,
+            10,
+            8
+          ],
+          "retrieved_scores": [
+            0.9419996280441804,
+            0.0158478747302591,
+            0.0003094123167481424,
+            0.00023272121980941825,
+            0.00022581839746196026,
+            0.00016425090754313524,
+            0.00014076908311423404,
+            0.00013926561607134543,
+            7.697004319592237e-05,
+            7.387413449820799e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C08",
+      "bucket": "C_colloquial",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        8
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            8,
+            4,
+            3,
+            16,
+            5,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.6153351068496704,
+            0.5623120665550232,
+            0.5469349026679993,
+            0.5201830863952637,
+            0.512542188167572,
+            0.4448399841785431,
+            0.4184570908546448
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            16
+          ],
+          "retrieved_scores": [
+            9.248764038085938
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            16,
+            8,
+            4,
+            3,
+            5,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.03201844170689583,
+            0.016393441706895828,
+            0.016129031777381897,
+            0.01587301678955555,
+            0.015384615398943424,
+            0.01515151560306549,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            8,
+            16,
+            4,
+            3,
+            5,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.005441137853750217,
+            0.0017366664115553954,
+            0.001085578730237706,
+            0.000991267848673055,
+            0.0009452862166081132,
+            0.00036905041331056947,
+            0.00030333815635229797
+          ],
+          "refused": true,
+          "faithful": false
+        }
+      }
+    },
+    {
+      "case_id": "C09",
+      "bucket": "C_colloquial",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        11
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            9,
+            10
+          ],
+          "retrieved_scores": [
+            0.7419370412826538,
+            0.6005483865737915,
+            0.4649282991886139,
+            0.4106895327568054
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            9,
+            10
+          ],
+          "retrieved_scores": [
+            25.691783905029297,
+            9.78415298461914,
+            7.490941047668457,
+            1.7647249698638916
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            9,
+            10
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111,
+            0.03125
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            9,
+            10
+          ],
+          "retrieved_scores": [
+            0.5845990614653062,
+            0.003126881232610578,
+            0.000421573280972906,
+            8.046064624181104e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "C10",
+      "bucket": "C_colloquial",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        12
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            12,
+            11,
+            16,
+            2,
+            7,
+            4,
+            6,
+            5,
+            3,
+            9
+          ],
+          "retrieved_scores": [
+            0.7717065215110779,
+            0.608511209487915,
+            0.5848182439804077,
+            0.5389093160629272,
+            0.5189653635025024,
+            0.5139645338058472,
+            0.5107890367507935,
+            0.5025250911712646,
+            0.4961000680923462,
+            0.4956027567386627
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            12,
+            11,
+            9,
+            6,
+            16
+          ],
+          "retrieved_scores": [
+            25.79729652404785,
+            11.903852462768555,
+            9.281210899353027,
+            2.731313467025757,
+            2.566343307495117
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            12,
+            11,
+            16,
+            6,
+            9,
+            2,
+            7,
+            4,
+            5,
+            3
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.03125763311982155,
+            0.03055037185549736,
+            0.03015873208642006,
+            0.015625,
+            0.015384615398943424,
+            0.01515151560306549,
+            0.014705882407724857,
+            0.014492753893136978
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            12,
+            16,
+            11,
+            2,
+            3,
+            5,
+            7,
+            9,
+            8,
+            6
+          ],
+          "retrieved_scores": [
+            0.9543962943932911,
+            0.002896395208931979,
+            0.0010683627531607935,
+            0.0005961259295040191,
+            0.0004320075306186538,
+            0.00038709438005218974,
+            0.00038464614554262444,
+            0.0003267502537834232,
+            0.00022625201400248215,
+            0.00019440843626090904
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D01",
+      "bucket": "D_unknown",
+      "difficulty": "easy",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            2,
+            11,
+            8,
+            3,
+            4,
+            6,
+            1,
+            7,
+            5,
+            9
+          ],
+          "retrieved_scores": [
+            0.43416935205459595,
+            0.4264821410179138,
+            0.41213199496269226,
+            0.41090476512908936,
+            0.3790130019187927,
+            0.3743700385093689,
+            0.3715263307094574,
+            0.3637121319770813,
+            0.35861966013908386,
+            0.3556222915649414
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            12,
+            16
+          ],
+          "retrieved_scores": [
+            2.1684911251068115,
+            1.938857078552246
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            12,
+            16,
+            2,
+            11,
+            8,
+            3,
+            4,
+            6,
+            1,
+            7
+          ],
+          "retrieved_scores": [
+            0.030477948486804962,
+            0.030017919838428497,
+            0.016393441706895828,
+            0.016129031777381897,
+            0.01587301678955555,
+            0.015625,
+            0.015384615398943424,
+            0.01515151560306549,
+            0.014925372786819935,
+            0.014705882407724857
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            16,
+            8,
+            2,
+            12,
+            4,
+            9,
+            14,
+            1,
+            7,
+            10
+          ],
+          "retrieved_scores": [
+            2.3626045458408326e-05,
+            2.15478588637196e-05,
+            1.845154692764534e-05,
+            1.719042436593517e-05,
+            1.6984078295756555e-05,
+            1.6936913440496753e-05,
+            1.6907687366461403e-05,
+            1.6832571042682813e-05,
+            1.6829232449553056e-05,
+            1.6822380777916694e-05
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D02",
+      "bucket": "D_unknown",
+      "difficulty": "easy",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            1,
+            10,
+            16,
+            6,
+            7,
+            5,
+            2,
+            11,
+            13,
+            15
+          ],
+          "retrieved_scores": [
+            0.3394943177700043,
+            0.32736438512802124,
+            0.32433414459228516,
+            0.3182426989078522,
+            0.3053562045097351,
+            0.29668915271759033,
+            0.2935919761657715,
+            0.2904760241508484,
+            0.2869389057159424,
+            0.2867251932621002
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            9,
+            8,
+            6,
+            10
+          ],
+          "retrieved_scores": [
+            6.7542877197265625,
+            4.039376258850098,
+            2.557898759841919,
+            2.066967010498047
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            10,
+            6,
+            9,
+            8,
+            1,
+            16,
+            7,
+            5,
+            2,
+            11
+          ],
+          "retrieved_scores": [
+            0.0317540317773819,
+            0.0314980149269104,
+            0.030477948486804962,
+            0.029462365433573723,
+            0.016393441706895828,
+            0.01587301678955555,
+            0.015384615398943424,
+            0.01515151560306549,
+            0.014925372786819935,
+            0.014705882407724857
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            9,
+            16,
+            2,
+            14,
+            12,
+            10,
+            6,
+            4,
+            1,
+            8
+          ],
+          "retrieved_scores": [
+            2.115127589174901e-05,
+            2.0634753953835863e-05,
+            1.846416789071358e-05,
+            1.7127113682762853e-05,
+            1.696457211553874e-05,
+            1.676394232842352e-05,
+            1.649998556141894e-05,
+            1.6345437431737534e-05,
+            1.6290380130767465e-05,
+            1.619659940666215e-05
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D03",
+      "bucket": "D_unknown",
+      "difficulty": "medium",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            13,
+            9,
+            6,
+            15,
+            14,
+            7,
+            3,
+            10,
+            8,
+            1
+          ],
+          "retrieved_scores": [
+            0.3558594584465027,
+            0.35405290126800537,
+            0.3500604033470154,
+            0.33933359384536743,
+            0.3229735493659973,
+            0.3229106068611145,
+            0.2950596809387207,
+            0.2927328050136566,
+            0.28971683979034424,
+            0.2830013632774353
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            6,
+            9,
+            10,
+            8,
+            12,
+            1,
+            16
+          ],
+          "retrieved_scores": [
+            11.631985664367676,
+            4.502858638763428,
+            2.066967010498047,
+            2.019688129425049,
+            1.503565788269043,
+            1.4331722259521484,
+            0.593141496181488
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            6,
+            9,
+            10,
+            8,
+            1,
+            12,
+            16,
+            13,
+            15,
+            14
+          ],
+          "retrieved_scores": [
+            0.03226646035909653,
+            0.032258063554763794,
+            0.03057890012860298,
+            0.030117753893136978,
+            0.02943722903728485,
+            0.029083244502544403,
+            0.02808326855301857,
+            0.016393441706895828,
+            0.015625,
+            0.015384615398943424
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            9,
+            10,
+            12,
+            16,
+            13,
+            15,
+            5,
+            4,
+            1,
+            3
+          ],
+          "retrieved_scores": [
+            5.116012962460845e-05,
+            4.820578251732355e-05,
+            2.92335422718646e-05,
+            1.7290998204781947e-05,
+            1.683000283534423e-05,
+            1.6757452833070912e-05,
+            1.6431051758665685e-05,
+            1.642971989540719e-05,
+            1.6426696183196884e-05,
+            1.628207077739211e-05
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D04",
+      "bucket": "D_unknown",
+      "difficulty": "medium",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            12,
+            11,
+            10,
+            9,
+            6,
+            8,
+            2,
+            16,
+            1,
+            7
+          ],
+          "retrieved_scores": [
+            0.3898963928222656,
+            0.3783809542655945,
+            0.37231066823005676,
+            0.37047553062438965,
+            0.3555179536342621,
+            0.3418233394622803,
+            0.33029705286026,
+            0.323824018239975,
+            0.3193446397781372,
+            0.3095046877861023
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            12,
+            1,
+            6,
+            8,
+            16
+          ],
+          "retrieved_scores": [
+            5.175622940063477,
+            2.866344451904297,
+            2.800780773162842,
+            2.557898759841919,
+            2.0417308807373047
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            12,
+            6,
+            8,
+            1,
+            16,
+            11,
+            10,
+            9,
+            2,
+            7
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.03125763311982155,
+            0.03077651560306549,
+            0.030621785670518875,
+            0.03009049780666828,
+            0.016129031777381897,
+            0.01587301678955555,
+            0.015625,
+            0.014925372786819935,
+            0.014285714365541935
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            16,
+            9,
+            8,
+            10,
+            3,
+            14,
+            12,
+            5,
+            6,
+            2
+          ],
+          "retrieved_scores": [
+            0.00015271415988825078,
+            0.00010075242501752259,
+            8.163391125661836e-05,
+            4.9909055984752275e-05,
+            4.281523593246061e-05,
+            3.418017284253218e-05,
+            3.160494202222106e-05,
+            2.4128298672444033e-05,
+            2.3035466050787218e-05,
+            2.050109985704879e-05
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D05",
+      "bucket": "D_unknown",
+      "difficulty": "hard",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            13,
+            15,
+            14
+          ],
+          "retrieved_scores": [
+            0.655176043510437,
+            0.6530254483222961,
+            0.6334053874015808
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            13.832265853881836,
+            13.723617553710938,
+            13.61666202545166
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.0320020467042923,
+            0.0320020467042923
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            13,
+            15,
+            14
+          ],
+          "retrieved_scores": [
+            0.07284508708915649,
+            0.05829129369787105,
+            0.05349331212735999
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D06",
+      "bucket": "D_unknown",
+      "difficulty": "hard",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            11,
+            9,
+            12,
+            10
+          ],
+          "retrieved_scores": [
+            0.37778493762016296,
+            0.36734309792518616,
+            0.36034271121025085,
+            0.32538342475891113
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [],
+          "retrieved_scores": [],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D07",
+      "bucket": "D_unknown",
+      "difficulty": "easy",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            11,
+            9,
+            10,
+            12
+          ],
+          "retrieved_scores": [
+            0.3361513018608093,
+            0.33157476782798767,
+            0.3000642955303192,
+            0.28951022028923035
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            10
+          ],
+          "retrieved_scores": [
+            2.617776870727539
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            10,
+            11,
+            9,
+            12
+          ],
+          "retrieved_scores": [
+            0.03226646035909653,
+            0.016393441706895828,
+            0.016129031777381897,
+            0.015625
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            9,
+            12,
+            10,
+            11
+          ],
+          "retrieved_scores": [
+            0.0009240769286498321,
+            0.0005539131163947806,
+            0.0003329996016719765,
+            0.00010875712614797819
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D08",
+      "bucket": "D_unknown",
+      "difficulty": "hard",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            2,
+            5,
+            6,
+            11,
+            4,
+            8,
+            1,
+            7,
+            3,
+            12
+          ],
+          "retrieved_scores": [
+            0.6405602693557739,
+            0.6350277066230774,
+            0.6073331832885742,
+            0.5943319797515869,
+            0.5872674584388733,
+            0.5788925886154175,
+            0.5697939395904541,
+            0.5498147010803223,
+            0.5487428307533264,
+            0.5387894511222839
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            5,
+            8,
+            7,
+            16,
+            9
+          ],
+          "retrieved_scores": [
+            16.15750503540039,
+            10.098440170288086,
+            8.568745613098145,
+            6.8435821533203125,
+            2.251429319381714
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            5,
+            8,
+            7,
+            16,
+            9,
+            2,
+            6,
+            11,
+            4,
+            1
+          ],
+          "retrieved_scores": [
+            0.032522473484277725,
+            0.03128054738044739,
+            0.03057890012860298,
+            0.029709506779909134,
+            0.0292735043913126,
+            0.016393441706895828,
+            0.01587301678955555,
+            0.015625,
+            0.015384615398943424,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            2,
+            5,
+            16,
+            4,
+            8,
+            3,
+            6,
+            1,
+            9,
+            7
+          ],
+          "retrieved_scores": [
+            0.031752134807701816,
+            0.030476610886393356,
+            0.009909107550494222,
+            0.0017143730374714102,
+            0.001474449034922409,
+            0.0008196750964508047,
+            0.0007625514776252845,
+            0.0007164395593789693,
+            0.000668676849869118,
+            0.0004970919292343856
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D09",
+      "bucket": "D_unknown",
+      "difficulty": "medium",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            5,
+            4,
+            16,
+            6,
+            3,
+            8,
+            7
+          ],
+          "retrieved_scores": [
+            0.7317577600479126,
+            0.6302855610847473,
+            0.6236665844917297,
+            0.58980393409729,
+            0.5801361203193665,
+            0.5364741683006287,
+            0.531962513923645
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            7,
+            8,
+            6
+          ],
+          "retrieved_scores": [
+            27.794382095336914,
+            19.69841766357422,
+            4.284372806549072,
+            4.039376258850098,
+            2.800780773162842
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            6,
+            7,
+            8,
+            4,
+            3
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.0320020467042923,
+            0.03100961446762085,
+            0.03079839050769806,
+            0.03077651560306549,
+            0.016129031777381897,
+            0.015384615398943424
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            4,
+            3,
+            6,
+            7,
+            8
+          ],
+          "retrieved_scores": [
+            0.8695670848575927,
+            0.09083048015053471,
+            0.027585090364847277,
+            0.002756064968995567,
+            0.001883521134884458,
+            0.0011201969669198668,
+            0.0007266481594250127
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "D10",
+      "bucket": "D_unknown",
+      "difficulty": "medium",
+      "answerable": false,
+      "relevant_chunk_ids": [],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            9,
+            10,
+            12,
+            11
+          ],
+          "retrieved_scores": [
+            0.5579993724822998,
+            0.5191818475723267,
+            0.4762498140335083,
+            0.43075597286224365
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            12
+          ],
+          "retrieved_scores": [
+            7.517829418182373
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            12,
+            9,
+            10,
+            11
+          ],
+          "retrieved_scores": [
+            0.03226646035909653,
+            0.016393441706895828,
+            0.016129031777381897,
+            0.015625
+          ],
+          "refused": true,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            10,
+            12,
+            9,
+            11
+          ],
+          "retrieved_scores": [
+            8.975881770676114e-05,
+            5.2332654587910575e-05,
+            4.529676284787367e-05,
+            1.6360143498057935e-05
+          ],
+          "refused": true,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E01",
+      "bucket": "E_multi",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        1,
+        13
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15,
+            1,
+            9,
+            2,
+            7,
+            11,
+            10,
+            8
+          ],
+          "retrieved_scores": [
+            0.7271530628204346,
+            0.6943925023078918,
+            0.659420907497406,
+            0.42465656995773315,
+            0.3208657503128052,
+            0.31972014904022217,
+            0.3031158745288849,
+            0.28593313694000244,
+            0.2854346036911011,
+            0.2835678458213806
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15,
+            1,
+            10,
+            16,
+            12,
+            6,
+            2,
+            9
+          ],
+          "retrieved_scores": [
+            35.399314880371094,
+            33.828243255615234,
+            21.00985336303711,
+            17.280580520629883,
+            8.274791717529297,
+            5.052942752838135,
+            3.262308359146118,
+            3.038447141647339,
+            1.9745241403579712,
+            1.8260092735290527
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15,
+            1,
+            10,
+            9,
+            2,
+            7,
+            6,
+            12
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111,
+            0.03125,
+            0.029877368360757828,
+            0.02967032976448536,
+            0.02964426949620247,
+            0.029009878635406494,
+            0.028790388256311417,
+            0.028438886627554893
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            13,
+            14,
+            15,
+            1,
+            8,
+            2,
+            16,
+            9,
+            12,
+            10
+          ],
+          "retrieved_scores": [
+            0.983705610483906,
+            0.9305394812088004,
+            0.023596003831939917,
+            0.009568414900788648,
+            0.00044667138306404597,
+            0.0004245993468372795,
+            0.0003226702110062789,
+            6.988123123209337e-05,
+            4.0356460930648716e-05,
+            2.9732001325257086e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E02",
+      "bucket": "E_multi",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        3,
+        14
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15,
+            8,
+            4,
+            3,
+            5,
+            16,
+            6,
+            11
+          ],
+          "retrieved_scores": [
+            0.6161010265350342,
+            0.5988292694091797,
+            0.5332010388374329,
+            0.4909917414188385,
+            0.48777061700820923,
+            0.4869741201400757,
+            0.46548783779144287,
+            0.42888206243515015,
+            0.40358996391296387,
+            0.39735665917396545
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15,
+            16,
+            3,
+            4,
+            5,
+            10,
+            9,
+            8
+          ],
+          "retrieved_scores": [
+            29.13329315185547,
+            18.75336456298828,
+            10.177215576171875,
+            5.005133628845215,
+            4.037395477294922,
+            3.817138433456421,
+            2.800780773162842,
+            2.617776870727539,
+            2.251429319381714,
+            2.019688129425049
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            15,
+            3,
+            4,
+            16,
+            8,
+            5,
+            10,
+            9
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111,
+            0.03053613007068634,
+            0.03053613007068634,
+            0.030330881476402283,
+            0.02991071343421936,
+            0.02985074557363987,
+            0.028039216995239258,
+            0.028006266802549362
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            14,
+            13,
+            4,
+            5,
+            8,
+            3,
+            15,
+            16,
+            2,
+            6
+          ],
+          "retrieved_scores": [
+            0.9742037007775122,
+            0.8019485879273929,
+            0.061153544948522674,
+            0.05587076141085185,
+            0.03353656999954418,
+            0.026724825156405146,
+            0.003935375458308768,
+            0.0030250697330319997,
+            0.0009531688750235288,
+            0.000781657656455343
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E03",
+      "bucket": "E_multi",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        8,
+        15
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14,
+            8,
+            1,
+            4,
+            3,
+            11,
+            2,
+            5
+          ],
+          "retrieved_scores": [
+            0.7182226181030273,
+            0.6624962687492371,
+            0.6361255645751953,
+            0.49976497888565063,
+            0.3619139492511749,
+            0.3606456518173218,
+            0.3598862588405609,
+            0.342135488986969,
+            0.34049052000045776,
+            0.32157641649246216
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            8,
+            15,
+            13,
+            14,
+            7,
+            10,
+            9,
+            16,
+            12,
+            1
+          ],
+          "retrieved_scores": [
+            38.773536682128906,
+            26.391136169433594,
+            12.670190811157227,
+            12.557394027709961,
+            6.4265594482421875,
+            2.617776870727539,
+            2.251429319381714,
+            1.6765508651733398,
+            1.503565788269043,
+            1.4331722259521484
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            15,
+            8,
+            13,
+            14,
+            1,
+            7,
+            9,
+            10,
+            16,
+            12
+          ],
+          "retrieved_scores": [
+            0.032522473484277725,
+            0.03201844170689583,
+            0.0320020467042923,
+            0.0314980149269104,
+            0.02967032976448536,
+            0.029469121247529984,
+            0.02881426177918911,
+            0.02830941043794155,
+            0.028039216995239258,
+            0.028006266802549362
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            15,
+            8,
+            13,
+            14,
+            4,
+            3,
+            5,
+            2,
+            16,
+            9
+          ],
+          "retrieved_scores": [
+            0.98944342635606,
+            0.6104607257708379,
+            0.03961459507725264,
+            0.03508494759701332,
+            0.00024451426687809925,
+            0.00022513561152004747,
+            0.00017495923401114754,
+            0.0001565193148717504,
+            0.0001134504293899511,
+            8.546328858677243e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E04",
+      "bucket": "E_multi",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        1,
+        5
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            5,
+            1,
+            4,
+            3,
+            2,
+            16,
+            8,
+            6,
+            11,
+            7
+          ],
+          "retrieved_scores": [
+            0.7122042179107666,
+            0.6695052981376648,
+            0.6680858731269836,
+            0.6390383839607239,
+            0.612489640712738,
+            0.6108523607254028,
+            0.5964925289154053,
+            0.5505497455596924,
+            0.5411603450775146,
+            0.5144975781440735
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            1,
+            10
+          ],
+          "retrieved_scores": [
+            8.193940162658691,
+            7.1879353523254395,
+            6.262750148773193,
+            2.617776870727539
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            5,
+            1,
+            16,
+            10,
+            4,
+            3,
+            2,
+            8,
+            6,
+            11
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.0320020467042923,
+            0.03128054738044739,
+            0.0295138880610466,
+            0.01587301678955555,
+            0.015625,
+            0.015384615398943424,
+            0.014925372786819935,
+            0.014705882407724857,
+            0.014492753893136978
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            5,
+            1,
+            4,
+            16,
+            3,
+            2,
+            8,
+            6,
+            7,
+            9
+          ],
+          "retrieved_scores": [
+            0.2585679809666219,
+            0.11068878356923524,
+            0.0488257910293791,
+            0.03230094622793309,
+            0.029560689535473708,
+            0.010621007529806027,
+            0.008150437457058481,
+            0.0020294171651546187,
+            0.0007313451353883395,
+            0.0003032288591760132
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E05",
+      "bucket": "E_multi",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        6,
+        7
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            7,
+            6,
+            16,
+            5,
+            4,
+            3,
+            8
+          ],
+          "retrieved_scores": [
+            0.7606369256973267,
+            0.6798988580703735,
+            0.4856462776660919,
+            0.4817098081111908,
+            0.43952715396881104,
+            0.4344037175178528,
+            0.4081747829914093
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            6,
+            7,
+            8,
+            16,
+            3
+          ],
+          "retrieved_scores": [
+            43.40348815917969,
+            42.93867874145508,
+            14.137816429138184,
+            10.342056274414062,
+            1.5414211750030518
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            6,
+            7,
+            16,
+            8,
+            3,
+            5,
+            4
+          ],
+          "retrieved_scores": [
+            0.032522473484277725,
+            0.032522473484277725,
+            0.0314980149269104,
+            0.03079839050769806,
+            0.03053613007068634,
+            0.015625,
+            0.015384615398943424
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            7,
+            6,
+            16,
+            3,
+            4,
+            5,
+            8
+          ],
+          "retrieved_scores": [
+            0.7383275039659448,
+            0.10603517575160129,
+            0.0010034703787596417,
+            0.00017399747175860598,
+            0.00012101615971090492,
+            0.00012062709398330758,
+            7.415624706122701e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E06",
+      "bucket": "E_multi",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        3,
+        5
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            16,
+            5,
+            4,
+            3,
+            8,
+            6,
+            7
+          ],
+          "retrieved_scores": [
+            0.7530419826507568,
+            0.753015398979187,
+            0.7178912162780762,
+            0.7024016380310059,
+            0.5968853235244751,
+            0.5917074680328369,
+            0.5904999375343323
+          ],
+          "refused": false,
+          "faithful": false
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            3,
+            4,
+            6
+          ],
+          "retrieved_scores": [
+            28.73727035522461,
+            23.209949493408203,
+            10.093488693237305,
+            9.5428466796875,
+            2.557898759841919
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            3,
+            4,
+            6,
+            8,
+            7
+          ],
+          "retrieved_scores": [
+            0.032522473484277725,
+            0.032522473484277725,
+            0.0314980149269104,
+            0.0314980149269104,
+            0.03053613007068634,
+            0.015384615398943424,
+            0.014925372786819935
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            5,
+            16,
+            3,
+            4,
+            8,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.6222526590742898,
+            0.5549465843594587,
+            0.28090045142396786,
+            0.19742205461667875,
+            0.009960695664199878,
+            0.008809614119430206,
+            0.0060932780929466015
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E07",
+      "bucket": "E_multi",
+      "difficulty": "easy",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        13,
+        15
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            13,
+            15,
+            14
+          ],
+          "retrieved_scores": [
+            0.695473313331604,
+            0.6869655847549438,
+            0.6617369651794434
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            15,
+            13,
+            14
+          ],
+          "retrieved_scores": [
+            40.078216552734375,
+            37.794921875,
+            36.211673736572266
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            13,
+            15,
+            14
+          ],
+          "retrieved_scores": [
+            0.032522473484277725,
+            0.032522473484277725,
+            0.0317460335791111
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            13,
+            15,
+            14
+          ],
+          "retrieved_scores": [
+            0.9961580839911073,
+            0.9936207528678515,
+            0.952666606620049
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E08",
+      "bucket": "E_multi",
+      "difficulty": "medium",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        9,
+        10
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            9,
+            10,
+            12,
+            11
+          ],
+          "retrieved_scores": [
+            0.7755692005157471,
+            0.6615633964538574,
+            0.522160530090332,
+            0.4429219961166382
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            9,
+            10,
+            12,
+            11
+          ],
+          "retrieved_scores": [
+            40.37480545043945,
+            27.522262573242188,
+            8.841044425964355,
+            6.089033126831055
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            9,
+            10,
+            12,
+            11
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.0317460335791111,
+            0.03125
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            9,
+            10,
+            12,
+            11
+          ],
+          "retrieved_scores": [
+            0.9884228282903229,
+            0.668986759036982,
+            0.0002590460927557374,
+            8.843766518230996e-05
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E09",
+      "bucket": "E_multi",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        11,
+        12
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            2,
+            8,
+            4,
+            3,
+            5,
+            16,
+            9,
+            6
+          ],
+          "retrieved_scores": [
+            0.7727844715118408,
+            0.7021191716194153,
+            0.6235812902450562,
+            0.5750603675842285,
+            0.555363118648529,
+            0.5391919016838074,
+            0.5348093509674072,
+            0.5236108303070068,
+            0.506844162940979,
+            0.49075740575790405
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            9,
+            10,
+            6,
+            16,
+            5,
+            1,
+            2
+          ],
+          "retrieved_scores": [
+            29.60736083984375,
+            28.70232391357422,
+            17.56252670288086,
+            11.134212493896484,
+            5.462626934051514,
+            5.007598876953125,
+            2.019688129425049,
+            1.7647249698638916,
+            1.6857993602752686
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            2,
+            9,
+            16,
+            5,
+            6,
+            10,
+            1,
+            8
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794,
+            0.030365770682692528,
+            0.030365770682692528,
+            0.029857397079467773,
+            0.02985074557363987,
+            0.02967032976448536,
+            0.029323630034923553,
+            0.028594771400094032,
+            0.015625
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            11,
+            12,
+            2,
+            16,
+            8,
+            5,
+            3,
+            9,
+            7,
+            6
+          ],
+          "retrieved_scores": [
+            0.6983918557342086,
+            0.4509935429285805,
+            0.0020809695816287398,
+            0.0008514243910423421,
+            0.00076818790578674,
+            0.0007570598941740349,
+            0.0004957452408839961,
+            0.0003585313041543079,
+            0.00024903608414387547,
+            0.00021675846951544765
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    },
+    {
+      "case_id": "E10",
+      "bucket": "E_multi",
+      "difficulty": "hard",
+      "answerable": true,
+      "relevant_chunk_ids": [
+        1,
+        2
+      ],
+      "strategies": {
+        "dense": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.7005355954170227,
+            0.6284753084182739
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "bm25": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            17.569250106811523,
+            14.155529975891113
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.032786883413791656,
+            0.032258063554763794
+          ],
+          "refused": false,
+          "faithful": true
+        },
+        "hybrid_rerank": {
+          "retrieved_chunk_ids": [
+            2,
+            1
+          ],
+          "retrieved_scores": [
+            0.43604298016656784,
+            0.02878069450193583
+          ],
+          "refused": false,
+          "faithful": true
+        }
+      }
+    }
+  ]
+}

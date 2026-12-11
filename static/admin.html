@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light">
+  <title>MewHelp | 客服知识运营</title>
+  <link rel="stylesheet" href="/static/admin.css?v=20261113-topics1">
+  <script src="/static/admin-topics.js?v=20261113-topics1" defer></script>
+  <script src="/static/admin.js?v=20261113-topics1" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">M</div><div><div class="brand-name">MewHelp<span style="color:#bd7d50">.</span></div><div class="brand-caption">客服知识运营 / KNOWLEDGE OPS</div></div></div>
+    <form class="auth" id="authForm"><label class="auth-state" id="authState" for="adminToken">○ 未连接</label><input id="adminToken" type="password" autocomplete="current-password" placeholder="输入管理员令牌" aria-label="管理员令牌"><button class="button primary" id="connectButton" type="submit">连接工作台</button><button class="button" id="disconnectButton" type="button" hidden>断开连接</button></form>
+  </header>
+  <main class="layout">
+    <div class="page-heading"><div><div class="eyebrow">HUMAN IN THE LOOP / 运营工作台</div><h1>让每次没答好，都有下一步。</h1><div class="page-subtitle">从用户原话发现知识缺口，经人工审核，把可靠答案带回对话。</div></div><div class="updated" id="lastUpdated" aria-live="polite"></div></div>
+    <nav class="tabs" role="tablist" aria-label="管理视图">
+      <button class="tab" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">后台首页</button>
+      <button class="tab" type="button" role="tab" id="tab-knowledge" aria-controls="panel-knowledge" aria-selected="false" data-tab="knowledge">当前知识库</button>
+      <button class="tab" type="button" role="tab" id="tab-evaluations" aria-controls="panel-evaluations" aria-selected="false" data-tab="evaluations">RAG 评估</button>
+      <button class="tab" type="button" role="tab" id="tab-reviews" aria-controls="panel-reviews" aria-selected="false" data-tab="reviews">飞轮待审队列</button>
+      <button class="tab" type="button" role="tab" id="tab-topics" aria-controls="panel-topics" aria-selected="false" data-tab="topics">主题分布</button>
+      <button class="tab" type="button" role="tab" id="tab-usage" aria-controls="panel-usage" aria-selected="false" data-tab="usage">观测与成本</button>
+      <a class="button quiet" href="/static/chat.html" target="_blank" rel="noopener noreferrer">客服聊天 ↗</a>
+    </nav>
+    <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+      <div class="panel-head"><div><h2>知识运营，一眼掌握</h2><div class="panel-note">先看已发布知识，再补缺口；所有 AI 草稿都经人工核准后入库。</div></div><button class="button quiet" id="refreshHome" type="button">↻ 刷新概览</button></div>
+      <div class="status-line" id="homeStatus" role="status">连接管理员令牌后加载</div><div id="homeStats" class="usage-summary"></div>
+      <div class="home-grid"><article class="guide-card"><span class="eyebrow">01 / KNOWLEDGE</span><h3>当前知识库</h3><p>查看原文、分类和检索索引状态，手动录入已核实的 FAQ。索引完成后客服即可检索。</p><button class="button" data-go="knowledge">查看知识库 →</button></article><article class="guide-card"><span class="eyebrow">02 / FLYWHEEL</span><h3>把没答好变成知识</h3><p>原话入池 → LLM 标准化与查重 → AI 草稿 → 三道人工闸 → 发布。证据快照用来判断是否真缺知识。</p><button class="button" data-go="reviews">处理待审队列 →</button></article><article class="guide-card"><span class="eyebrow">03 / OBSERVABILITY</span><h3>看质量，也看消耗</h3><p>质量看评估集指标，成本看真实 Trace 的 Token。检索相关性不是答案正确率，草稿也不是正式答案。</p><button class="button" data-go="usage">查看观测报告 →</button></article></div>
+    </section>
+    <section class="panel" id="panel-knowledge" role="tabpanel" aria-labelledby="tab-knowledge" hidden>
+      <div class="panel-head"><div><h2>当前知识库</h2><div class="panel-note">已保存的权威原文。待建立索引的条目暂不参与在线检索。</div></div><button class="button primary" id="newKnowledge" type="button">＋ 录入知识</button></div>
+      <form class="toolbar" id="knowledgeSearchForm"><div class="filters"><input id="knowledgeSearch" type="search" placeholder="搜索问题或答案" aria-label="搜索知识"><select id="knowledgeCategory" aria-label="知识分类"><option value="">全部分类</option></select></div><button class="button" type="submit">查询 / 刷新</button></form>
+      <div class="status-line" id="knowledgeStatus" role="status">切换到此页后加载</div><div id="knowledgeList" class="knowledge-list"></div>
+      <div class="pagination"><button class="button" id="knowledgePrev" type="button">← 上一页</button><span id="knowledgePage"></span><button class="button" id="knowledgeNext" type="button">下一页 →</button></div>
+    </section>
+    <section class="panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+      <div class="panel-head"><div><h2>待审知识缺口</h2><div class="panel-note">相似问题查重归并，一条缺口对应多条原话。优先处理高频问题。</div></div><button class="button quiet" id="refreshReviews" type="button">↻ 刷新队列</button></div>
+      <div class="pipeline" aria-label="知识运营流程"><strong>01 查重归并</strong><span class="arrow">→</span><span>02 AI 建议预填</span><span class="arrow">→</span><span>03 人工三道闸</span><span class="arrow">→</span><span>04 审核发布入库</span></div>
+      <aside class="gate-explainer"><strong>审核三道闸</strong><span>① 垃圾过滤：去除闲聊、噪声和无效需求</span><span>② 时效核验：规则有效、事实准确，不含过期活动</span><span>③ 沉淀价值：结合归并频次与业务重要度</span><p>AI 根据一般知识独立预填草稿，可能不符合本店实际。展开原话对照召回片段，再点「通过」核实并编辑答案；已有知识未检到时应修召回，避免重复入库。</p></aside>
+      <div class="toolbar"><div class="filters" role="group" aria-label="审核状态筛选"><button class="filter" type="button" data-filter="待审" aria-pressed="true">待审<span>0</span></button><button class="filter" type="button" data-filter="通过" aria-pressed="false">通过<span>0</span></button><button class="filter" type="button" data-filter="驳回" aria-pressed="false">驳回<span>0</span></button><button class="filter" type="button" data-filter="全部" aria-pressed="false">全部<span>0</span></button></div><input id="reviewSearch" class="search" type="search" placeholder="搜索当前列表的问题 / 建议答案" aria-label="搜索当前列表"></div>
+      <div class="status-line" id="reviewStatus" role="status" aria-live="polite">连接管理员令牌后加载</div>
+      <div class="queue-list" id="reviewList" aria-label="知识缺口列表"><div class="empty">连接后查看待审知识缺口</div><article class="detail" id="reviewDetail" aria-live="polite" hidden></article></div>
+    </section>
+    <section class="panel" id="panel-topics" role="tabpanel" aria-labelledby="tab-topics" hidden>
+      <div class="panel-head"><div><h2>问题主题分布</h2><div class="panel-note">统计原始问题池；一题可有多个标签，标签合计可能超过已分类问题数。</div></div><div class="topic-actions"><button class="button quiet" id="topicRefresh" type="button">刷新</button><button class="button" id="topicRunBatch" type="button" disabled>分类待处理问题</button><button class="button primary" id="topicReclassify" type="button" disabled>重新分类全部</button></div></div>
+      <div class="status-line" id="topicStatus" role="status">切换至此页后加载</div>
+      <div class="topic-stats" id="topicStats"></div>
+      <div class="topic-meta" id="topicMeta"></div>
+      <div class="topic-chart" id="topicBars" aria-label="主题标签统计"></div>
+      <div class="topic-results-head"><h3>原始问题</h3><button class="button quiet" id="topicClearFilter" type="button" hidden>显示全部</button></div>
+      <div class="status-line" id="topicQuestionStatus" role="status"></div>
+      <div class="topic-questions" id="topicQuestions"></div>
+      <div class="pagination"><button class="button" id="topicPrev" type="button" disabled>上一页</button><span id="topicPage"></span><button class="button" id="topicNext" type="button" disabled>下一页</button></div>
+    </section>
+<section class="panel" id="panel-evaluations" role="tabpanel" aria-labelledby="tab-evaluations" hidden>
+      <div class="panel-head"><div><h2>检索与回答评估</h2><div class="panel-note">查看已完成轮次，并将新一轮评估放入后台队列</div></div><div class="actions"><button class="button quiet" id="refreshEvaluations" type="button">刷新</button><button class="button primary" id="runEvaluation" type="button">运行评估</button></div></div>
+      <div class="status-line" id="evaluationStatus" role="status" aria-live="polite">切换至此页后加载</div>
+      <div class="table-wrap"><table><thead><tr><th>完成时间</th><th>触发方式</th><th>题数</th><th>指标</th></tr></thead><tbody id="evaluationRows"><tr><td colspan="4" class="empty">尚未加载</td></tr></tbody></table></div>
+      <p class="trend-hint">指标按策略保留原始值；对照不同轮次可查看变化。</p>
+    </section>
+    <section class="panel" id="panel-usage" role="tabpanel" aria-labelledby="tab-usage" hidden>
+      <div class="panel-head"><div><h2>观测与成本</h2><div class="panel-note">读取自部署 Langfuse 的真实记录，按用户最终业务意图统计。</div></div><a class="button quiet" href="http://localhost:3000" target="_blank" rel="noopener noreferrer">打开 Langfuse ↗</a></div>
+      <form class="date-controls" id="usageForm"><div class="field"><label for="usageFrom">报告开始时间</label><input id="usageFrom" type="datetime-local" step="1" required></div><div class="field"><label for="usageTo">报告结束时间</label><input id="usageTo" type="datetime-local" step="1" required></div><button class="button primary" id="loadUsage" type="submit">↻ 重跑观测报告</button></form>
+      <div class="status-line" id="usageStatus" role="status" aria-live="polite">选择时间范围后查询</div>
+      <div id="usageResults"><div class="empty">连接后切换到此页，查看按意图汇总的用量。</div></div>
+      <div id="qualityOverview" class="quality-overview"></div>
+      <div class="usage-explainer"><strong>这张表怎么看？</strong><br>意图是用户想做什么；转人工、工单、检索是执行动作，不另算业务分类。一次请求可能调用模型多次，输入与输出 Token 都计入所属请求。<br><strong>“其他意图”</strong>表示确实进行了分类但主诉不明或超出范围；<strong>“未分类记录”</strong>表示观测元数据缺失。纯闲聊可有请求但没有模型消耗。<br>费用为 Langfuse 返回的美元模型费用；未配置价格显示“未计价”，不代表免费，也不包含本地嵌入模型、容器资源等成本。历史记录不会被重新分类覆盖。</div>
+    </section>
+    <footer class="footer"><span>MEWHELP / KNOWLEDGE OPERATIONS</span><span>先核实，再沉淀。让知识有据可依。</span></footer>
+  </main>
+  <dialog id="approvalDialog" class="ops-dialog" aria-labelledby="approvalTitle"><div class="dialog-heading"><div><div class="eyebrow">HUMAN REVIEW / 人工核准</div><h2 id="approvalTitle">审核通过 · 补充知识库</h2></div><button class="button quiet" type="button" id="closeApproval" aria-label="关闭审核">✕</button></div><p id="approvalQuestion" class="dialog-question"></p><div class="status-line" id="approvalStatus" role="status"></div><div id="approvalContent"></div></dialog>
+  <dialog id="knowledgeDialog" class="ops-dialog" aria-labelledby="knowledgeTitle"><div class="dialog-heading"><h2 id="knowledgeTitle">录入已核实的知识</h2><button class="button quiet" type="button" id="closeKnowledge" aria-label="关闭录入">✕</button></div><form id="knowledgeForm"><div class="field"><label for="newCategory">分类</label><input id="newCategory" name="category" required maxlength="255" placeholder="例如：商品护理"></div><div class="field"><label for="newQuestions">问题 / 真实问法</label><textarea id="newQuestions" name="questions" required maxlength="4000" placeholder="多个问法可以换行输入"></textarea></div><div class="field"><label for="newAnswer">正式答案</label><textarea id="newAnswer" name="answer" required maxlength="10000" placeholder="请输入已核实、可直接用于客服回答的内容"></textarea></div><p class="help">人工录入直接保存原文，并在后台建立索引。请核实事实和时效，避免录入重复知识。</p><div id="knowledgeSaveStatus" class="status-line" role="status"></div><div class="actions"><button class="button" id="cancelKnowledge" type="button">取消</button><button class="button primary" id="saveKnowledge" type="submit">保存并建立索引 →</button></div></form></dialog>
+</body>
+</html>

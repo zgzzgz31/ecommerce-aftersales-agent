@@ -1,0 +1,32 @@
+{
+  "runtime_down": true,
+  "admin_submit_status": 503,
+  "before_summary": {
+    "total_questions": 32,
+    "classified_questions": 31,
+    "pending_questions": 1,
+    "label_assignments": 33
+  },
+  "after_summary": {
+    "total_questions": 32,
+    "classified_questions": 31,
+    "pending_questions": 1,
+    "label_assignments": 33
+  },
+  "service_ready_after": false,
+  "marked_conversation_source_ids": [
+    77,
+    78
+  ],
+  "orders_status": 200,
+  "orders_count": 3,
+  "ticket_validation_status": 422,
+  "refund_confirmation_validation_status": 422,
+  "ticket_rows_unchanged": true,
+  "return_rows_unchanged": true,
+  "knowledge_health_status": 200,
+  "original_api_docs_status": 200,
+  "chat_status": 200,
+  "chat_done": true,
+  "chat_error_types": []
+}

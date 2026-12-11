@@ -1,0 +1,8 @@
+transformers==5.9.0
+accelerate==1.15.0
+numpy>=2,<3
+safetensors
+httpx
+fastapi
+uvicorn
+matplotlib==3.10.8

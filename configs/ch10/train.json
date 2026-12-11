@@ -1,0 +1,23 @@
+{
+  "model_id": "hfl/chinese-roberta-wwm-ext",
+  "model_revision": "5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+  "model_snapshot": "D:/MewHelp AI/.models/ch10/huggingface/hub/models--hfl--chinese-roberta-wwm-ext/snapshots/5c58d0b8ec1d9014354d691c538661bf00bfdb44",
+  "taxonomy_version": "ch10-topics-v1",
+  "taxonomy_sha256": "cab85c9cd2f2a58be6be91c4d6189b613668d982ee505a445c67eb25147f507b",
+  "label_order": ["退换货", "物流", "尺码", "发票", "质量问题", "运费", "优惠活动", "价保", "支付", "订单修改", "库存补货", "商品信息", "保修维修", "账号", "会员积分", "评价", "其他"],
+  "dataset_manifest_sha256": "db597fac5263e14bf5375e7d99381fa5a13baf28736ab58e27ffbe548eb7cb13",
+  "review_decisions_sha256": "dd2c08da2cfe0cfebfc2110f823f508316193ac1abc94288f41517ec8701275d",
+  "seed": 42,
+  "max_length": 128,
+  "batch_size": 4,
+  "eval_batch_size": 8,
+  "gradient_accumulation_steps": 4,
+  "learning_rate": 0.00002,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "max_epochs": 8,
+  "patience": 2,
+  "metric": "macro_f1",
+  "save_total_limit": 2,
+  "dataloader_num_workers": 0
+}

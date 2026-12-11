@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "model_id": "ch10-topic-92f5cb2cde8fa581",
+  "weights_sha256": "92f5cb2cde8fa58184530a4af8416fa1ff7476436bf695ffc21aeb986d636663",
+  "artifact_manifest_sha256": "7207499e445156510acc20f071b9dc650139b4647f7d857e2dd66717a3a07a97",
+  "threshold": 0.3,
+  "test_report_sha256": "f2b19dcf04950d24a14756de2b404f10a80a2ddebcb1a6c444127ebc866a262a",
+  "status": "passed",
+  "health_check_passed": true,
+  "worker_gate_passed": true,
+  "scope": "local preactivation gate; original 8000 is not deployed from this worktree",
+  "candidate_rejection_proof": "D:\\MewHelp AI\\.worktrees\\ch10-topic-classifier\\reports\\ch10\\candidate-gate.json",
+  "isolated_worker_proof": "D:\\MewHelp AI\\.worktrees\\ch10-topic-classifier\\reports\\ch10\\isolated-worker-gate.json",
+  "approved_runtime_health_pending_promotion": true
+}

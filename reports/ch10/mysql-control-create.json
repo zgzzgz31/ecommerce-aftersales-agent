@@ -1,0 +1,19 @@
+{
+  "conversation_id": 343,
+  "source_ids": [
+    79,
+    80
+  ],
+  "concurrent_save_counts": [
+    1,
+    0
+  ],
+  "distinct_topic_rows": 1,
+  "persisted_labels": [
+    "退换货",
+    "尺码"
+  ],
+  "expired_lease_job_id": 44,
+  "expired_lease_attempts": 1,
+  "new_process_recovery_pending": true
+}

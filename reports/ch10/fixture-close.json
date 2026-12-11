@@ -1,0 +1,47 @@
+{
+  "conversation_id": 342,
+  "source_ids": [
+    77,
+    78
+  ],
+  "job_id": 43,
+  "job_status": "succeeded",
+  "classified_fixture_ids": [
+    77,
+    78
+  ],
+  "admin_visible_fixture_ids": [
+    77,
+    78
+  ],
+  "before_delete_summary": {
+    "total_questions": 33,
+    "classified_questions": 33,
+    "pending_questions": 0,
+    "label_assignments": 35
+  },
+  "delete_status": "deleted",
+  "deleted_counts": {
+    "topic_classifications": 2,
+    "low_confidence_questions": 2,
+    "tool_audit_logs": 0,
+    "tickets": 0,
+    "return_applications": 0,
+    "conversation_summaries": 0,
+    "messages": 4,
+    "qa_extraction_staging": 0
+  },
+  "removed_review_ids": [],
+  "after_delete_summary": {
+    "total_questions": 31,
+    "classified_questions": 31,
+    "pending_questions": 0,
+    "label_assignments": 33
+  },
+  "conversation_left": false,
+  "source_rows_left": 0,
+  "topic_rows_left": 0,
+  "knowledge_count_unchanged": true,
+  "original_question_hashes_preserved": true,
+  "recoverable": false
+}

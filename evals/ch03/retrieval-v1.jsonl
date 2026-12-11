@@ -1,0 +1,5 @@
+{"query":"邮费是多少","expected_section":"运费说明","relevant":true,"critical":true}
+{"query":"运费怎么收","expected_section":"运费说明","relevant":true,"critical":true}
+{"query":"退货怎么操作","expected_section":"退货政策","relevant":true,"critical":true}
+{"query":"订单在哪里","expected_section":"物流说明","relevant":true,"critical":false}
+{"query":"今天天气如何","expected_section":null,"relevant":false,"critical":false}

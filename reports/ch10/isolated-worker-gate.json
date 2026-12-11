@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "actual_runtime_status": "human_reviewed_candidate",
+  "health_override_only_in_isolated_fixture": true,
+  "actual_http_inference_used": true,
+  "job_id": 2,
+  "worker_processed": true,
+  "job_status": "succeeded",
+  "results": [
+    {
+      "question_id": 1,
+      "labels": [
+        "退换货",
+        "尺码"
+      ]
+    },
+    {
+      "question_id": 2,
+      "labels": [
+        "物流",
+        "运费"
+      ]
+    }
+  ],
+  "second_run_processed": false,
+  "worker_gate_passed": true
+}

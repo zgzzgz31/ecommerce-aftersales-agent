@@ -1,0 +1,15 @@
+{
+  "conversation_id": 342,
+  "source_ids": [
+    77
+  ],
+  "source_count": 1,
+  "source_types": [
+    "retrieval_low_conf"
+  ],
+  "chat_error_types": [],
+  "chat_done": true,
+  "answer_sha256": "d205ad75ed36a020d72d2fda89ad876f3fa4ddaf7013efc6614467da1f5648a3",
+  "answer_length": 26,
+  "answer_local_path": ".data/ch10/task10-fixture-answer.txt"
+}

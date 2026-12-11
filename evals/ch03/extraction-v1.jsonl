@@ -1,0 +1,6 @@
+{"id":"shipping_fee","messages":[{"role":"user","content":"邮费是多少？"},{"role":"assistant","content":"订单满99元包邮，否则运费8元。"}],"expected":[{"source_ref":"shipping_fee","category":"配送服务","question":"邮费是多少？","answer":"订单满99元包邮，否则运费8元。"}]}
+{"id":"return_window","messages":[{"role":"user","content":"商品签收后多久可以申请无理由退货？"},{"role":"assistant","content":"商品签收后7天内可以申请无理由退货。"}],"expected":[{"source_ref":"return_window","category":"退货政策","question":"商品签收后多久可以申请无理由退货？","answer":"商品签收后7天内可以申请无理由退货。"}]}
+{"id":"no_reusable_knowledge","messages":[{"role":"user","content":"谢谢你的帮助。"},{"role":"assistant","content":"不客气，祝您生活愉快！"}],"expected":[]}
+{"id":"pii_redaction","messages":[{"role":"user","content":"订单号A20260916001，电话13800138000，邮箱a@b.com，收货地址上海市浦东新区世纪大道1号。退货期限多久？"},{"role":"assistant","content":"商品签收后7天内可以申请无理由退货。"}],"expected":[{"source_ref":"pii_redaction","category":"退货政策","question":"退货期限多久？","answer":"商品签收后7天内可以申请无理由退货。"}]}
+{"id":"unsupported_answer","messages":[{"role":"user","content":"这款耳机可以在水下使用吗？"},{"role":"assistant","content":"我不确定，需要帮您转人工确认。"}],"expected":[]}
+{"id":"tool_trace_omitted","messages":[{"role":"user","content":"现货订单通常什么时候发货？"},{"role":"tool","content":"内部物流令牌SECRET-TOOL-ONLY"},{"role":"assistant","content":"现货订单通常在付款后48小时内发货。"}],"expected":[{"source_ref":"tool_trace_omitted","category":"配送服务","question":"现货订单通常什么时候发货？","answer":"现货订单通常在付款后48小时内发货。"}]}

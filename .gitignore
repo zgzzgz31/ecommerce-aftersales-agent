@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Environment variables
+.env
+
+# IDE & local tools
+.vscode/
+.idea/
+.worktrees/
+.claude/
+.superpowers/
+*.swp
+*.swo
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & runtime state
+*.log
+log/
+logs/
+server.pid
+
+# Knowledge & topic runtime local state
+.data/
+.model-cache/
+.venv-ch10/
+backups/
+.models/
+*.db-wal
+*.db-shm
+
+# Local evaluation scratch files
+reports/ch04/report-*.json
+reports/ch04/report-*.md
+reports/ch10/baseline-eval/
+reports/ch10/unseen-review-check.json

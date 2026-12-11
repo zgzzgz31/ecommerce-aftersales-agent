@@ -1,0 +1,1630 @@
+{
+  "schema_version": 1,
+  "dataset_path": "evals/ch04/retrieval-v1.jsonl",
+  "dataset_sha256": "b4010bc901a17e67b1e6f66a1bcdb9ba6d65db54d4885697ca0cf9939f2daef8",
+  "source_report_type": "evaluation",
+  "case_count": 50,
+  "answerable_case_count": 40,
+  "unknown_case_count": 10,
+  "feature_semantics": {
+    "rerank_top1": "first score in hybrid_rerank retrieved_scores",
+    "effective_evidence_count": "evidence scores >= selected top1 threshold",
+    "top1_top2_margin": "top1 score minus top2 score; top1 when only one result",
+    "answerable_recall": "mean relevant-chunk recall@10 among answerable cases"
+  },
+  "selected_configuration": {
+    "rerank_top1_minimum": 0.00010075232894224912,
+    "min_effective_evidence_count": 2,
+    "top1_top2_margin_minimum": 0.0010670103628172,
+    "min_answerable_recall": 0.9
+  },
+  "answerable_recall": 0.9,
+  "unknown_refusal_rate": 0.7,
+  "eligible_threshold_count": 150,
+  "candidate_count": 24500,
+  "eligible_thresholds": [
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.0,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.0,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 5.1160227199912575e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 8.975881770676114e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00010075232894224912,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.7,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.0001653385894340464,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 0.00020460735998388804,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    }
+  ],
+  "candidates": [
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.0,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.0,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.00156631243858202,
+      "answerable_recall": 0.875,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0015839462686780825,
+      "answerable_recall": 0.875,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0016908499573815572,
+      "answerable_recall": 0.85,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0022193511165484905,
+      "answerable_recall": 0.825,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0026027227043345924,
+      "answerable_recall": 0.825,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0026242474851683184,
+      "answerable_recall": 0.8,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.0031182987534035256,
+      "answerable_recall": 0.775,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.003174020567557778,
+      "answerable_recall": 0.75,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.003237380217964287,
+      "answerable_recall": 0.725,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.004355559640594721,
+      "answerable_recall": 0.725,
+      "unknown_refusal_rate": 0.8,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.010546359206857425,
+      "answerable_recall": 0.7,
+      "unknown_refusal_rate": 0.8,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.014553793391285444,
+      "answerable_recall": 0.675,
+      "unknown_refusal_rate": 0.8,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.023300631554666662,
+      "answerable_recall": 0.675,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.049087752136765195,
+      "answerable_recall": 0.65,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.058305414703620384,
+      "answerable_recall": 0.625,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.14787899602263047,
+      "answerable_recall": 0.6,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.1722551128501193,
+      "answerable_recall": 0.575,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.2742888448448732,
+      "answerable_recall": 0.55,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.3071490828840855,
+      "answerable_recall": 0.525,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.33511951953888724,
+      "answerable_recall": 0.5,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.34225824758676104,
+      "answerable_recall": 0.475,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.3744827141960425,
+      "answerable_recall": 0.45,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.4050649328898387,
+      "answerable_recall": 0.425,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.407262285664632,
+      "answerable_recall": 0.4,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.4174900337287304,
+      "answerable_recall": 0.375,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.4280140752661329,
+      "answerable_recall": 0.35,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.5165057758566535,
+      "answerable_recall": 0.325,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.5691341858032444,
+      "answerable_recall": 0.3,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.6213754155805937,
+      "answerable_recall": 0.275,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.6265865025021076,
+      "answerable_recall": 0.25,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.64272537422684,
+      "answerable_recall": 0.225,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.644129244115759,
+      "answerable_recall": 0.2,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.7387878088690822,
+      "answerable_recall": 0.175,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.7507896063782551,
+      "answerable_recall": 0.15,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.7988303167938565,
+      "answerable_recall": 0.125,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.8329060922259949,
+      "answerable_recall": 0.1,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.8500871763888279,
+      "answerable_recall": 0.1,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.9255097557230546,
+      "answerable_recall": 0.075,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.939728435716989,
+      "answerable_recall": 0.05,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 1,
+      "margin_minimum": 0.9632033440436636,
+      "answerable_recall": 0.025,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 2.9544446825890226e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.1,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.0963295325075865e-06,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 1.9118417685630754e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.2,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.159705109523285e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 3.7426163118850564e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.3,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 7.92471052027832e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 8.580907320392624e-05,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.4,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0004696130836231551,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.5,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0010670103628172,
+      "answerable_recall": 0.9,
+      "unknown_refusal_rate": 0.6,
+      "eligible": true
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.00156631243858202,
+      "answerable_recall": 0.875,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0015839462686780825,
+      "answerable_recall": 0.875,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0016908499573815572,
+      "answerable_recall": 0.85,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0022193511165484905,
+      "answerable_recall": 0.825,
+      "unknown_refusal_rate": 0.6,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0026027227043345924,
+      "answerable_recall": 0.825,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0026242474851683184,
+      "answerable_recall": 0.8,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.0031182987534035256,
+      "answerable_recall": 0.775,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.003174020567557778,
+      "answerable_recall": 0.75,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.003237380217964287,
+      "answerable_recall": 0.725,
+      "unknown_refusal_rate": 0.7,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.004355559640594721,
+      "answerable_recall": 0.725,
+      "unknown_refusal_rate": 0.8,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.010546359206857425,
+      "answerable_recall": 0.7,
+      "unknown_refusal_rate": 0.8,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.014553793391285444,
+      "answerable_recall": 0.675,
+      "unknown_refusal_rate": 0.8,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.023300631554666662,
+      "answerable_recall": 0.675,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.049087752136765195,
+      "answerable_recall": 0.65,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.058305414703620384,
+      "answerable_recall": 0.625,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.14787899602263047,
+      "answerable_recall": 0.6,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.1722551128501193,
+      "answerable_recall": 0.575,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.2742888448448732,
+      "answerable_recall": 0.55,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.3071490828840855,
+      "answerable_recall": 0.525,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.33511951953888724,
+      "answerable_recall": 0.5,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.34225824758676104,
+      "answerable_recall": 0.475,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.3744827141960425,
+      "answerable_recall": 0.45,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.4050649328898387,
+      "answerable_recall": 0.425,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.407262285664632,
+      "answerable_recall": 0.4,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.4174900337287304,
+      "answerable_recall": 0.375,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.4280140752661329,
+      "answerable_recall": 0.35,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.5165057758566535,
+      "answerable_recall": 0.325,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.5691341858032444,
+      "answerable_recall": 0.3,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.6213754155805937,
+      "answerable_recall": 0.275,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.6265865025021076,
+      "answerable_recall": 0.25,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.64272537422684,
+      "answerable_recall": 0.225,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.644129244115759,
+      "answerable_recall": 0.2,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.7387878088690822,
+      "answerable_recall": 0.175,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.7507896063782551,
+      "answerable_recall": 0.15,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.7988303167938565,
+      "answerable_recall": 0.125,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.8329060922259949,
+      "answerable_recall": 0.1,
+      "unknown_refusal_rate": 0.9,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.8500871763888279,
+      "answerable_recall": 0.1,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.9255097557230546,
+      "answerable_recall": 0.075,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.939728435716989,
+      "answerable_recall": 0.05,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    },
+    {
+      "threshold": 2.15478588637196e-05,
+      "min_effective_evidence_count": 2,
+      "margin_minimum": 0.9632033440436636,
+      "answerable_recall": 0.025,
+      "unknown_refusal_rate": 1.0,
+      "eligible": false
+    }
+  ],
+  "runtime_enabled": true
+}

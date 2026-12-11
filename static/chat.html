@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MewHelp | 小喵智能客服</title>
+    <script src="/static/chat-formatting.js?v=20261112-1"></script>
+    <script src="/static/return-applications.js?v=20261112-1"></script>
+
+    <script>
+        // ========== 配置区（用户可编辑） ==========
+        const CONFIG = {
+            // 客服信息
+            botName: '小喵',
+            botAvatar: '🐱',
+
+            // API 配置
+            apiBase: null,  // 将由 detectApiBase() 自动检测
+
+            // 欢迎语配置
+            welcomeMessage: '您好，我是小喵。订单、物流或商品问题，都可以在这里问我。',
+            quickReplies: [
+                { text: '查询订单', icon: '📦' },
+                { text: '退换货政策', icon: '🔄' },
+                { text: '物流查询', icon: '🚚' },
+                { text: '联系人工', icon: '👤' }
+            ],
+
+            // 功能开关
+            showWelcome: true,
+            showQuickReplies: true,
+            showTypingIndicator: true
+        };
+
+        // 自动检测 API 地址
+        function detectApiBase() {
+            if (window.location.pathname.includes('/static/')) {
+                return window.location.origin;
+            }
+            if (window.location.protocol === 'file:') {
+                return 'http://localhost:8000';
+            }
+            return window.location.origin;
+        }
+
+        if (!CONFIG.apiBase) {
+            CONFIG.apiBase = detectApiBase();
+        }
+
+        const TICKET_TYPE_LABELS = {
+            refund: '\u9000\u6b3e / \u9000\u8d27',
+            complaint: '\u6295\u8bc9',
+            technical: '\u6280\u672f\u652f\u6301',
+            other: '\u5176\u4ed6'
+        };
+    </script>
+
+    <style>
+        /* ========== CSS 变量（亲和友好风） ========== */
+        :root {
+            /* 主色系 - 温暖橙色 */
+            --primary: #FF9800;
+            --primary-light: #FFB74D;
+            --primary-dark: #F57C00;
+            --primary-gradient: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+
+            /* 背景色 */
+            --background: #FFF8F0;
+            --background-secondary: #FFF5E6;
+            --card-bg: #FFFFFF;
+
+            /* 消息气泡 */
+            --user-message-bg: linear-gradient(135deg, #FF9800 0%, #FFB74D 100%);
+            --bot-message-bg: #FFFFFF;
+            --bot-message-border: #FFE0B2;
+
+            /* 文字颜色 */
+            --text-primary: #333333;
+            --text-secondary: #999999;
+            --text-light: #CCCCCC;
+            --text-white: #FFFFFF;
+
+            /* 阴影 */
+            --shadow-sm: 0 2px 8px rgba(255, 152, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(255, 152, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(255, 152, 0, 0.16);
+
+            /* 尺寸 */
+            --container-max-width: 900px;
+            --header-height: 72px;
+            --quick-reply-height: 60px;
+            --input-area-height: 90px;
+            --bubble-radius: 20px;
+            --card-radius: 16px;
+            --button-radius: 12px;
+        }
+
+        /* ========== 基础样式 ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+                         'Microsoft YaHei', sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1180px;
+            margin: 0 auto;
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 264px minmax(0, 1fr);
+            background: var(--card-bg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .conversation-sidebar {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--bot-message-border);
+            background: #fffdf9;
+            overflow: hidden;
+        }
+
+        .conversation-sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 18px 14px 12px;
+            border-bottom: 1px solid rgba(255, 152, 0, 0.14);
+        }
+
+        .conversation-sidebar-title {
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .new-conversation-btn {
+            border: 1px solid var(--primary-light);
+            border-radius: 8px;
+            padding: 7px 10px;
+            color: var(--primary-dark);
+            background: #fff;
+            cursor: pointer;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .new-conversation-btn:hover { background: #fff4e5; }
+
+        .conversation-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 8px 16px;
+        }
+
+        .conversation-empty {
+            padding: 18px 10px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        .conversation-item {
+            display: block;
+            width: 100%;
+            margin: 3px 0;
+            padding: 10px 11px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-primary);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .conversation-item:hover { background: #fff3e2; }
+        .conversation-item.active {
+            border-color: var(--primary-light);
+            background: #fff0dc;
+        }
+
+        .conversation-item-preview {
+            display: block;
+            overflow: hidden;
+            font-size: 13px;
+            line-height: 1.45;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .conversation-item-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 11px;
+        }
+
+        .conversation-summary-badge {
+            padding: 2px 5px;
+            border-radius: 999px;
+            background: rgba(255, 152, 0, 0.14);
+            color: var(--primary-dark);
+            white-space: nowrap;
+        }
+
+        .chat-main {
+            min-width: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== Header 样式 ========== */
+        .chat-header {
+            height: var(--header-height);
+            background: var(--primary-gradient);
+            color: var(--text-white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: var(--shadow-md);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chat-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .bot-avatar-header {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .bot-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .bot-name {
+            font-size: 18px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .bot-status {
+            font-size: 13px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(76, 175, 80, 0);
+            }
+        }
+
+        .header-right {
+            position: relative;
+            z-index: 1;
+        }
+
+        .clear-btn {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: var(--text-white);
+            padding: 10px 20px;
+            border-radius: var(--button-radius);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .clear-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .clear-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ========== 消息区域 ========== */
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            background: var(--background-secondary);
+            scroll-behavior: smooth;
+        }
+
+        /* 美化滚动条 */
+        .messages-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 152, 0, 0.3);
+            border-radius: 3px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 152, 0, 0.5);
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            animation: messageSlideIn 0.3s ease-out;
+            opacity: 0;
+            animation-fill-mode: forwards;
+        }
+
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .message.user .message-avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .message.bot .message-avatar {
+            background: var(--primary-gradient);
+            border: 2px solid var(--bot-message-border);
+        }
+
+        .message-content {
+            max-width: 65%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .message-bubble {
+            padding: 14px 18px;
+            border-radius: var(--bubble-radius);
+            word-wrap: break-word;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .message-bubble.is-empty {
+            display: none;
+        }
+
+        .message.user .message-bubble {
+            background: var(--user-message-bg);
+            color: var(--text-white);
+            border-radius: 20px 20px 4px 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .message.bot .message-bubble {
+            background: var(--bot-message-bg);
+            color: var(--text-primary);
+            border-radius: 4px 20px 20px 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--bot-message-border);
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding: 0 6px;
+        }
+
+        .message.user .message-time {
+            text-align: right;
+        }
+
+        /* 输入状态指示器 */
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--bot-message-bg);
+            border-radius: 4px 20px 20px 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--bot-message-border);
+            max-width: fit-content;
+        }
+
+        .typing-indicator.active {
+            display: flex;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: typingBounce 1.4s ease-in-out infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* 欢迎消息特殊样式 */
+        .welcome-card {
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE0B2 100%);
+            border: 2px dashed var(--primary-light);
+            border-radius: var(--card-radius);
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .welcome-card .message-bubble {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .welcome-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .welcome-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--bot-message-border);
+            padding: 12px 16px;
+            border-radius: var(--button-radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .welcome-btn:active {
+            transform: translateY(0);
+        }
+
+        /* ========== 快捷回复区域 ========== */
+        .quick-replies {
+            height: var(--quick-reply-height);
+            background: var(--card-bg);
+            border-top: 1px solid var(--bot-message-border);
+            padding: 10px 20px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .quick-replies::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .quick-replies::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .quick-replies::-webkit-scrollbar-thumb {
+            background: rgba(255, 152, 0, 0.3);
+            border-radius: 2px;
+        }
+
+        .quick-reply-btn {
+            background: var(--background-secondary);
+            border: 1px solid var(--bot-message-border);
+            padding: 10px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 14px;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .quick-reply-btn:hover {
+            background: var(--primary-light);
+            color: var(--text-white);
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .quick-reply-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ========== 输入区域 ========== */
+        .input-area {
+            background: var(--card-bg);
+            padding: 16px 20px;
+            border-top: 1px solid var(--bot-message-border);
+            flex-shrink: 0;
+            box-shadow: 0 -2px 12px rgba(255, 152, 0, 0.08);
+        }
+
+        .input-wrapper {
+            display: flex;
+            width: min(100%, 760px);
+            margin: 0 auto;
+            gap: 12px;
+            align-items: flex-end;
+            background: var(--background-secondary);
+            border-radius: var(--card-radius);
+            padding: 12px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 4px rgba(255, 152, 0, 0.1);
+        }
+
+        #messageInput {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 15px;
+            resize: none;
+            max-height: 120px;
+            line-height: 1.5;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+
+        #messageInput::placeholder {
+            color: var(--text-light);
+        }
+
+        #sendBtn {
+            background: var(--primary-gradient);
+            border: none;
+            color: var(--text-white);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        #sendBtn:hover:not(:disabled) {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: var(--shadow-md);
+        }
+
+        #sendBtn:active:not(:disabled) {
+            transform: scale(0.95) rotate(0deg);
+        }
+
+        #sendBtn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== 错误提示 ========== */
+        .error-toast {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #FF5252;
+            color: white;
+            padding: 14px 24px;
+            border-radius: var(--button-radius);
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            max-width: 90%;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .error-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ========== 响应式设计 ========== */
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 64px;
+                --quick-reply-height: 56px;
+                --input-area-height: 80px;
+            }
+
+            .container {
+                box-shadow: none;
+                display: block;
+            }
+
+            .conversation-sidebar {
+                display: none;
+            }
+
+            .chat-header {
+                padding: 0 16px;
+            }
+
+            .bot-avatar-header {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .bot-name {
+                font-size: 16px;
+            }
+
+            .bot-status {
+                font-size: 12px;
+            }
+
+            .messages-container {
+                padding: 16px;
+            }
+
+            .message-content {
+                max-width: 75%;
+            }
+
+            .welcome-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-replies {
+                padding: 10px 16px;
+            }
+
+            .input-area {
+                padding: 12px 16px;
+            }
+
+            .input-wrapper {
+                width: 100%;
+            }
+        }
+
+        /* ========== 会话信息 ========== */
+        .session-info {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 8px;
+            background: rgba(255, 152, 0, 0.05);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* ========== 工具徽章样式 ========== */
+        .tool-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: rgba(255, 152, 0, 0.1);
+            border: 1px solid rgba(255, 152, 0, 0.3);
+            border-radius: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .tool-icon {
+            font-size: 14px;
+        }
+
+        .tool-name {
+            font-weight: 500;
+        }
+
+        /* ========== 知识引用与反馈 ========== */
+        .citation-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 24px;
+            margin: 0 2px;
+            padding: 0 5px;
+            border: 1px solid rgba(245, 124, 0, 0.38);
+            border-radius: 6px;
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--primary-dark);
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            vertical-align: baseline;
+        }
+
+        .citation-link:hover,
+        .citation-link:focus-visible {
+            background: rgba(255, 152, 0, 0.2);
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .message-feedback {
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 6px;
+        }
+
+        .feedback-btn {
+            width: 30px;
+            height: 28px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .feedback-btn:hover:not(:disabled),
+        .feedback-btn:focus-visible {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--primary-dark);
+            outline: none;
+        }
+
+        .feedback-btn.selected {
+            border-color: rgba(245, 124, 0, 0.4);
+            background: rgba(255, 152, 0, 0.14);
+            color: var(--primary-dark);
+        }
+
+        .feedback-btn:disabled {
+            cursor: default;
+            opacity: 0.55;
+        }
+
+        .feedback-btn.selected:disabled {
+            opacity: 1;
+        }
+
+        .feedback-status {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .workflow-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .workflow-action-btn {
+            background: var(--background-secondary);
+            border: 1px solid var(--bot-message-border);
+            border-radius: var(--button-radius);
+            color: var(--text-primary);
+            cursor: pointer;
+            font: inherit;
+            font-size: 13px;
+            padding: 9px 14px;
+            transition: all 0.2s ease;
+        }
+
+        .workflow-action-btn:hover:not(:disabled),
+        .workflow-action-btn:focus-visible {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            outline: none;
+        }
+
+        .workflow-action-btn:disabled {
+            cursor: default;
+            opacity: 0.62;
+        }
+
+        .workflow-action-status {
+            color: var(--text-secondary);
+            font-size: 12px;
+            padding: 8px 0;
+        }
+
+        .ticket-preview-card {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 420px;
+            margin-top: 10px;
+            padding: 14px;
+            border: 1px solid var(--bot-message-border);
+            border-radius: 12px;
+            background: linear-gradient(180deg, #fffaf4 0%, #fff 100%);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ticket-preview-title {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .ticket-preview-field {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .ticket-preview-label {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .ticket-preview-value {
+            color: var(--text-primary);
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .ticket-preview-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ticket-preview-status {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .ticket-fields-card {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            max-width: 420px;
+            margin-top: 10px;
+            padding: 13px;
+            border: 1px solid var(--bot-message-border);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .ticket-fields-card label {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .ticket-fields-card select,
+        .ticket-fields-card textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid var(--bot-message-border);
+            border-radius: 8px;
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            font: inherit;
+            font-size: 13px;
+            padding: 8px 10px;
+        }
+
+        .ticket-fields-card textarea {
+            min-height: 72px;
+            resize: vertical;
+        }
+
+        .order-selector,
+        .refund-reason-form {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .order-selector {
+            max-width: 360px;
+            padding: 12px;
+            border: 1px solid var(--bot-message-border);
+            border-radius: 12px;
+            background: linear-gradient(180deg, #fffaf4 0%, #fff 100%);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .order-selector-title,
+        .refund-reason-label {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .order-selector-title {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .order-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            min-height: 62px;
+            padding: 11px 12px;
+            border: 1px solid var(--bot-message-border);
+            border-radius: var(--button-radius);
+            background: var(--background-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            font: inherit;
+            text-align: left;
+            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .order-card:hover:not(:disabled),
+        .order-card:focus-visible {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .order-card:disabled {
+            cursor: default;
+            opacity: 0.65;
+        }
+
+        .order-card.selected {
+            border-color: var(--primary-dark);
+            background: #fff0dc;
+            box-shadow: inset 3px 0 0 var(--primary-dark), var(--shadow-sm);
+        }
+
+        .order-card-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .order-card-product,
+        .order-card-meta {
+            overflow-wrap: anywhere;
+        }
+
+        .order-card-meta {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .order-card-action {
+            flex-shrink: 0;
+            color: var(--primary-dark);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .refund-reason-select {
+            max-width: 280px;
+            padding: 8px 10px;
+            border: 1px solid var(--bot-message-border);
+            border-radius: var(--button-radius);
+            background: var(--card-bg);
+            color: var(--text-primary);
+            font: inherit;
+        }
+
+        .source-panel-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1090;
+            background: rgba(30, 30, 30, 0.18);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .source-panel-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .source-panel {
+            position: fixed;
+            z-index: 1100;
+            top: 0;
+            right: 0;
+            width: min(420px, calc(100vw - 32px));
+            height: 100vh;
+            background: var(--card-bg);
+            border-left: 1px solid var(--bot-message-border);
+            box-shadow: -8px 0 28px rgba(51, 51, 51, 0.16);
+            transform: translateX(105%);
+            transition: transform 0.24s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .source-panel.open {
+            transform: translateX(0);
+        }
+
+        .source-panel-header {
+            min-height: 64px;
+            padding: 0 16px 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--bot-message-border);
+        }
+
+        .source-panel-title {
+            font-size: 16px;
+            font-weight: 650;
+        }
+
+        .source-close-btn {
+            width: 40px;
+            height: 40px;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 24px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .source-close-btn:hover,
+        .source-close-btn:focus-visible {
+            background: var(--background-secondary);
+            outline: none;
+        }
+
+        .source-panel-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .source-state {
+            padding: 32px 8px;
+            color: var(--text-secondary);
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .source-path {
+            margin-bottom: 8px;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 650;
+            line-height: 1.5;
+        }
+
+        .source-type {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .source-section {
+            padding: 16px 0;
+            border-top: 1px solid var(--bot-message-border);
+        }
+
+        .source-question {
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 650;
+        }
+
+        .source-answer {
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--text-primary);
+            font-size: 14px;
+            line-height: 1.75;
+        }
+
+        .source-neighbor {
+            border-top: 1px solid var(--bot-message-border);
+        }
+
+        .source-neighbor summary {
+            padding: 16px 0;
+            cursor: pointer;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .source-neighbor[open] summary {
+            padding-bottom: 8px;
+        }
+
+        .source-neighbor-content {
+            padding-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .source-panel {
+                top: auto;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                width: 100%;
+                height: min(72vh, 620px);
+                border-left: 0;
+                border-top: 1px solid var(--bot-message-border);
+                border-radius: 8px 8px 0 0;
+                box-shadow: 0 -8px 28px rgba(51, 51, 51, 0.18);
+                transform: translateY(105%);
+            }
+
+            .source-panel.open {
+                transform: translateY(0);
+            }
+
+            .source-panel-body {
+                padding: 16px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/static/chat-ops.css?v=20261112-5">
+</head>
+<body>
+    <div class="container">
+        <aside class="conversation-sidebar" id="conversationSidebar" aria-label="会话列表">
+            <div class="conversation-sidebar-header">
+                <span class="conversation-sidebar-title">我的会话</span>
+                <button class="new-conversation-btn" id="newConversationBtn" type="button">新对话</button>
+            </div>
+            <div class="conversation-list" id="conversationList" aria-live="polite"></div>
+        </aside>
+        <main class="chat-main">
+        <!-- Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <div class="bot-avatar-header" aria-hidden="true">🐱</div>
+                <div class="bot-info">
+                    <div class="bot-name">小喵 · 智能客服</div>
+                    <div class="bot-status">
+                        <span class="status-dot"></span>
+                        <span>MewHelp · 在线服务中</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="clear-btn conversation-toggle" id="conversationToggle" type="button" aria-expanded="false" aria-controls="conversationSidebar">会话</button>
+                <button class="clear-btn" onclick="handleClear()">＋ 新对话</button>
+            </div>
+        </div>
+
+        <!-- 消息区域 -->
+        <div class="messages-container" id="messagesContainer">
+            <!-- 会话信息 -->
+            <div class="session-info" id="sessionInfo">会话ID: 加载中...</div>
+            <!-- 消息将在这里动态添加 -->
+        </div>
+
+        <!-- 快捷回复 -->
+        <div class="quick-replies" id="quickReplies">
+            <!-- 快捷回复按钮将在这里动态添加 -->
+        </div>
+
+        <!-- 输入区域 -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <textarea
+                    id="messageInput"
+                    placeholder="输入您的问题，回车发送…"
+                    aria-label="输入客服问题"
+                    rows="1"
+                    onkeydown="handleKeyDown(event)"
+                    oninput="autoResize(this)"
+                ></textarea>
+                <button id="sendBtn" onclick="handleSend()" aria-label="发送消息">➤</button>
+            </div>
+            <div class="composer-hint">Enter 发送 · Shift + Enter 换行 · 重要信息可点击引用核对原文</div>
+        </div>
+        </main>
+    </div>
+
+    <!-- 错误提示 -->
+    <div class="error-toast" id="errorToast"></div>
+
+    <div class="source-panel-backdrop" id="sourcePanelBackdrop"></div>
+    <aside
+        class="source-panel"
+        id="sourcePanel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sourcePanelTitle"
+        aria-hidden="true"
+    >
+        <div class="source-panel-header">
+            <div class="source-panel-title" id="sourcePanelTitle">知识来源</div>
+            <button class="source-close-btn" id="sourceCloseBtn" type="button" aria-label="关闭来源面板">×</button>
+        </div>
+        <div class="source-panel-body" id="sourcePanelBody"></div>
+    </aside>
+
+    <script>
+        // ========== 全局状态 ==========
+        const FEEDBACK_STORAGE_KEY = 'mewhelp_feedback_v2';
+        const SESSION_STORAGE_KEY = 'mewhelp_session_v1';
+        const VISITOR_STORAGE_KEY = 'mewhelp_visitor_v1';
+        let visitorId = getOrCreateVisitorId();
+        let currentSessionId = createNewSession();
+        let currentConversationId = null;
+        let conversationItems = [];
+        let conversationListRequestId = 0;
+        let conversationMessagesRequestId = 0;
+        let isSending = false;
+        let isDeletingConversation = false;
+
+        // ========== 工具函数 ==========
+
+        function createNewSession(forceNew = false) {
+            if (!forceNew) {
+                const stored = sessionStorage.getItem(SESSION_STORAGE_KEY);
+                if (stored) return stored;
+            }
+            const randomStr = Math.random().toString(36).substring(2, 10);
+            const sessionId = `session_${randomStr}`;
+            sessionStorage.setItem(SESSION_STORAGE_KEY, sessionId);
+            return sessionId;
+        }
+
+        function getOrCreateVisitorId() {
+            try {
+                const stored = localStorage.getItem(VISITOR_STORAGE_KEY);
+                if (stored && stored.trim()) return stored;
+                const generated = window.crypto && crypto.randomUUID
+                    ? crypto.randomUUID()
+                    : `visitor_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+                localStorage.setItem(VISITOR_STORAGE_KEY, generated);
+                return generated;
+            } catch (error) {
+                return `visitor_${Date.now().toString(36)}`;
+            }
+        }
+
+        function formatConversationDate(value) {
+            if (!value) return '';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return '';
+            return date.toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' });
+        }
+
+        function renderConversationList(items = []) {
+            const list = document.getElementById('conversationList');
+            if (!list) return;
+            list.textContent = '';
+            if (!items.length) {
+                const empty = document.createElement('div');
+                empty.className = 'conversation-empty';
+                empty.textContent = '还没有历史会话';
+                list.appendChild(empty);
+                return;
+            }
+            items.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'conversation-row';
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'conversation-item';
+                button.dataset.conversationId = String(item.conversation_id);
+                button.dataset.sessionId = item.session_id || '';
+                if (item.session_id === currentSessionId) button.classList.add('active');
+
+                const preview = document.createElement('span');
+                preview.className = 'conversation-item-preview';
+                preview.textContent = item.preview || '新会话';
+                const meta = document.createElement('span');
+                meta.className = 'conversation-item-meta';
+                const date = document.createElement('span');
+                date.textContent = formatConversationDate(item.updated_at);
+                meta.appendChild(date);
+                if (item.has_summary) {
+                    const badge = document.createElement('span');
+                    badge.className = 'conversation-summary-badge';
+                    badge.textContent = '已摘要';
+                    meta.appendChild(badge);
+                }
+                button.append(preview, meta);
+                button.addEventListener('click', () => switchConversation(item));
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'conversation-delete';
+                remove.textContent = '删除';
+                remove.title = `永久删除会话 #${item.conversation_id}`;
+                remove.setAttribute('aria-label', `删除会话 #${item.conversation_id}：${(item.preview || '新会话').slice(0, 30)}`);
+                remove.disabled = isDeletingConversation;
+                remove.addEventListener('click', () => void deleteConversation(item));
+                row.append(button, remove);
+                list.appendChild(row);
+            });
+        }
+
+        async function deleteConversation(item) {
+            if (!item || isSending || isDeletingConversation) {
+                showError('请等待当前回复或操作结束后再删除会话');
+                return;
+            }
+            const confirmed = window.confirm(
+                `永久删除会话 #${item.conversation_id}？\n\n将真实删除：该会话的消息、摘要、上下文存档、工单、工具审计和低置信度来源；仅属于它的未发布待审项也会删除。\n\n其他会话、已发布知识、独立的 Langfuse 追踪与运行日志会保留。此操作无法撤销。`
+            );
+            if (!confirmed) return;
+            isDeletingConversation = true;
+            isSending = true;
+            document.getElementById('sendBtn').disabled = true;
+            renderConversationList(conversationItems);
+            try {
+                const response = await fetch(
+                    `${CONFIG.apiBase}/api/conversations/${encodeURIComponent(item.conversation_id)}?visitor_id=${encodeURIComponent(visitorId)}`,
+                    { method: 'DELETE' }
+                );
+                if (!response.ok) {
+                    if (response.status === 409) throw new Error('该会话正在处理消息，请等回复结束后再删除');
+                    if (response.status === 403) throw new Error('没有权限删除这个会话');
+                    throw new Error('删除失败，记录已保留，请稍后重试');
+                }
+                ++conversationListRequestId;
+                ++conversationMessagesRequestId;
+                conversationItems = conversationItems.filter(row => row.conversation_id !== item.conversation_id);
+                try {
+                    const retained = readFeedbackRecords().filter(record => record.sessionId !== item.session_id);
+                    localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(retained));
+                } catch (error) { console.debug('feedback cache cleanup unavailable', error); }
+                renderConversationList(conversationItems);
+                await loadConversations();
+                isSending = false;
+                if (currentSessionId === item.session_id) startNewConversation();
+            } catch (error) {
+                showError(error.message || '删除会话失败，请稍后重试');
+            } finally {
+                isSending = false;
+                isDeletingConversation = false;
+                document.getElementById('sendBtn').disabled = false;
+                renderConversationList(conversationItems);
+            }
+        }
+
+        async function loadConversations() {
+            const requestId = ++conversationListRequestId;
+            try {
+                const response = await fetch(
+                    `${CONFIG.apiBase}/api/conversations?visitor_id=${encodeURIComponent(visitorId)}`
+                );
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const payload = await response.json();
+                if (requestId !== conversationListRequestId) return;
+                const items = Array.isArray(payload) ? payload : (payload.items || []);
+                conversationItems = items;
+                const active = items.find(item => item.session_id === currentSessionId);
+                currentConversationId = active ? active.conversation_id : null;
+                renderConversationList(items);
+            } catch (error) {
+                // The sidebar is optional. A list failure must not disable chat sending.
+                if (requestId === conversationListRequestId) renderConversationList([]);
+                console.debug('conversation list unavailable', error);
+            }
+        }
+
+        function renderPersistedMessages(messages = []) {
+            clearAllMessages();
+            messages.forEach(item => {
+                if (item.role === 'user') {
+                    addUserMessage(item.content || '');
+                } else if (item.role === 'assistant') {
+                    const bubble = addBotMessage();
+                    bubble.textContent = item.content || '';
+                    if (item.id && item.feedback_eligible) bubble.dataset.messageId = String(item.id);
+                    void finalizeBotMessage(bubble);
+                }
+            });
+            if (!messages.length) showWelcomeMessage();
+            scrollToBottom();
+        }
+
+        async function switchConversation(item) {
+            if (!item || !item.session_id || isSending) return;
+            document.querySelector('.container').classList.remove('sidebar-open');
+            document.getElementById('conversationToggle').setAttribute('aria-expanded', 'false');
+            const requestId = ++conversationMessagesRequestId;
+            currentSessionId = item.session_id;
+            currentConversationId = item.conversation_id;
+            sessionStorage.setItem(SESSION_STORAGE_KEY, currentSessionId);
+            updateSessionDisplay();
+            clearAllMessages();
+            renderConversationList(conversationItems);
+            try {
+                const response = await fetch(
+                    `${CONFIG.apiBase}/api/conversations/${encodeURIComponent(item.conversation_id)}/messages?visitor_id=${encodeURIComponent(visitorId)}`
+                );
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const payload = await response.json();
+                if (requestId !== conversationMessagesRequestId) return;
+                renderPersistedMessages(Array.isArray(payload) ? payload : (payload.messages || []));
+            } catch (error) {
+                if (requestId !== conversationMessagesRequestId) return;
+                showError('历史会话加载失败，请稍后重试');
+                console.debug('conversation messages unavailable', error);
+            }
+        }
+
+        function startNewConversation() {
+            if (isSending) return;
+            ++conversationMessagesRequestId;
+            currentSessionId = createNewSession(true);
+            currentConversationId = null;
+            clearAllMessages();
+            updateSessionDisplay();
+            renderConversationList(conversationItems);
+            showWelcomeMessage();
+        }
+
+        document.getElementById('conversationToggle').addEventListener('click', () => {
+            const open = document.querySelector('.container').classList.toggle('sidebar-open');
+            document.getElementById('conversationToggle').setAttribute('aria-expanded', String(open));
+        });
+
+        function getCurrentTime() {
+            const now = new Date();
+            return `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+        }
+
+        function updateSessionDisplay() {
+            const sessionInfo = document.getElementById('sessionInfo');
+            if (sessionInfo) {
+                sessionInfo.textContent = `会话ID: ${currentSessionId}`;
+            }
+        }
+
+        // ========== 消息处理 ==========
+
+        function addUserMessage(text) {
+            const container = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.innerHTML = `
+                <div class="message-avatar">我</div>
+                <div class="message-content">
+                    <div class="message-bubble">${escapeHtml(text)}</div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+            `;
+            container.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        function addBotMessage(isWelcome = false) {
+            const container = document.getElementById('messagesContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+
+            if (isWelcome) {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">${CONFIG.botAvatar}</div>
+                    <div class="message-content">
+                        <div class="welcome-card">
+                            <div class="message-bubble"></div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">${CONFIG.botAvatar}</div>
+                    <div class="message-content">
+                        <div class="message-bubble"></div>
+                        <div class="message-time">${getCurrentTime()}</div>
+                    </div>
+                `;
+            }
+
+            messageDiv.querySelector('.message-bubble').classList.add('is-empty');
+
+            container.appendChild(messageDiv);
+            scrollToBottom();
+
+            return messageDiv.querySelector('.message-bubble');
+        }
+
+        function appendToBotMessage(element, text) {
+            element.textContent += text;
+            element.classList.remove('is-empty');
+            scrollToBottom();
+        }
+
+        function createStreamRenderer(element) {
+            let pending = '';
+            let frame = null;
+            let resolveFlush = null;
+
+            const flush = () => {
+                frame = null;
+                if (pending) {
+                    appendToBotMessage(element, pending);
+                    pending = '';
+                }
+                if (resolveFlush) {
+                    const resolve = resolveFlush;
+                    resolveFlush = null;
+                    resolve();
+                }
+            };
+
+            return {
+                push(text) {
+                    pending += text;
+                    if (frame === null) frame = requestAnimationFrame(flush);
+                },
+                async finish() {
+                    if (frame === null && !pending) return;
+                    await new Promise(resolve => { resolveFlush = resolve; });
+                }
+            };
+        }
+
+        async function finalizeBotMessage(element, citations = []) {
+            element.classList.toggle('is-empty', !element.textContent.trim());
+            if (window.ChatFormatting && !element.classList.contains('formatted-answer')) {
+                window.ChatFormatting.render(element, element.textContent);
+                element.classList.add('formatted-answer');
+            }
+            enhanceCitationLinks(element, citations);
+            await addFeedbackControls(element);
+        }
+
+        function createWorkflowActionStatus(text) {
+            const status = document.createElement('div');
+            status.className = 'workflow-action-status';
+            status.textContent = text;
+            return status;
+        }
+
+        function renderWorkflowActions(botTextElement, actionOptions, context) {
+            const messageContent = botTextElement && botTextElement.closest('.message-content');
+            if (!messageContent || !Array.isArray(actionOptions)) return;
+
+            const existing = messageContent.querySelector('.workflow-actions');
+            if (existing) existing.remove();
+
+            const actions = document.createElement('div');
+            actions.className = 'workflow-actions';
+
+            actionOptions.forEach(option => {
+                if (!option || !['handoff', 'create_ticket'].includes(option.id)) return;
+
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'workflow-action-btn';
+                button.dataset.actionId = option.id;
+                button.textContent = option.label || (option.id === 'handoff' ? '转人工' : '建工单');
+
+                if (option.id === 'handoff') {
+                    button.addEventListener('click', () => {
+                        if (actions.querySelector('[data-action-status="handoff"]')) return;
+                        button.disabled = true;
+                        const status = document.createElement('div');
+                        status.className = 'workflow-action-status';
+                        status.dataset.actionStatus = 'handoff';
+                        const transferred = document.createElement('div');
+                        transferred.textContent = '已转接人工客服';
+                        const greeting = document.createElement('div');
+                        greeting.textContent = '您好，我是客服小猫，请问有什么可以帮您的';
+                        status.append(transferred, greeting);
+                        actions.appendChild(status);
+                        scrollToBottom();
+                    });
+                } else {
+                    button.addEventListener('click', () => {
+                        if (button.disabled) return;
+                        button.disabled = true;
+                        button.dataset.actionState = 'submitting';
+                        void createTicketFromAction(button, actions, context, option);
+                    });
+                }
+                actions.appendChild(button);
+            });
+
+            if (actions.children.length > 0) {
+                messageContent.appendChild(actions);
+                scrollToBottom();
+            }
+        }
+
+        const REFUND_REASON_OPTIONS = ['质量问题', '与描述不符', '不想要了', '商品损坏', '其他'];
+
+        function renderRefundReasonForm(botTextElement, context) {
+            const messageContent = botTextElement && botTextElement.closest('.message-content');
+            if (!messageContent || messageContent.querySelector('.refund-reason-form')) return;
+
+            const form = document.createElement('div');
+            form.className = 'refund-reason-form';
+            const label = document.createElement('label');
+            label.className = 'refund-reason-label';
+            const draft = context.returnForm;
+            if (!draft || !botTextElement.dataset.messageId) return;
+            label.textContent = `退货申请 · ${draft.order_id} · ${draft.product || ''}`;
+            const select = document.createElement('select');
+            select.className = 'refund-reason-select';
+            select.name = 'refund_reason';
+            const placeholder = document.createElement('option');
+            placeholder.value = '';
+            placeholder.textContent = '请选择原因';
+            select.appendChild(placeholder);
+            REFUND_REASON_OPTIONS.forEach(reason => {
+                const option = document.createElement('option');
+                option.value = reason;
+                option.textContent = reason;
+                select.appendChild(option);
+            });
+            select.addEventListener('change', () => {
+                if (context) context.refundReason = select.value;
+            });
+            form.append(label, select);
+            const note = document.createElement('p');
+            note.className = 'refund-preparation-note';
+            note.textContent = '选择原因并核实条件后确认提交。提交后返回申请编号、状态为待审核，不代表退货完成或退款到账。';
+            form.appendChild(note);
+            const fields = {};
+            for (const [key,text] of [['within_window','我确认签收仍在7天内'],['unused','商品未使用'],['packaging_intact','包装完好']]) {
+                const field = document.createElement('label');field.className='return-condition';
+                const input = document.createElement('input');input.type='checkbox';input.name=key;
+                input.checked=draft.conditions?.[key]===true;fields[key]=input;
+                field.append(input,document.createTextNode(text));form.appendChild(field);
+            }
+            const status=document.createElement('p');status.className='refund-preparation-note';status.setAttribute('role','status');
+            const submit=document.createElement('button');submit.type='button';submit.className='workflow-action-btn';submit.textContent='确认提交退货申请';
+            const cancel=document.createElement('button');cancel.type='button';cancel.className='workflow-action-btn';cancel.textContent='取消';
+            const sync=()=>{submit.disabled=!select.value||!Object.values(fields).every(input=>input.checked)};
+            select.addEventListener('change',sync);Object.values(fields).forEach(input=>input.addEventListener('change',sync));sync();
+            cancel.addEventListener('click',()=>{if(submit.dataset.busy==='true')return;form.replaceChildren(document.createTextNode('已取消，本次未提交退货申请。'))});
+            submit.addEventListener('click',async()=>{
+                if(isSending||submit.disabled||submit.dataset.busy==='true')return;
+                if((context.sessionId||currentSessionId)!==currentSessionId){showError('请切回申请卡所属会话');return}
+                if(!window.confirm(`确认提交订单 ${draft.order_id} 的退货申请？\n原因：${select.value}\n提交后将创建申请记录，等待审核。`))return;
+                submit.dataset.busy='true';isSending=true;submit.disabled=cancel.disabled=select.disabled=true;
+                Object.values(fields).forEach(input=>{input.disabled=true});status.textContent='正在提交，请稍候…';
+                try{
+                    const result=await window.ReturnApplications.submit(CONFIG.apiBase,{
+                        session_id:currentSessionId,visitor_id:visitorId,order_id:draft.order_id,
+                        source_message_id:Number(botTextElement.dataset.messageId),reason:select.value,
+                        within_window:fields.within_window.checked,unused:fields.unused.checked,
+                        packaging_intact:fields.packaging_intact.checked,confirmed:true
+                    });
+                    status.textContent=`申请已提交 · ${result.application_no} · 待审核`;
+                    submit.textContent='已提交';cancel.hidden=true;
+                    const receipt=addBotMessage();receipt.textContent=result.message;
+                    if(result.assistant_message_id)receipt.dataset.messageId=String(result.assistant_message_id);
+                    await finalizeBotMessage(receipt);void loadConversations();
+                }catch(error){
+                    status.textContent=error.message;submit.dataset.busy='false';cancel.disabled=select.disabled=false;
+                    Object.values(fields).forEach(input=>{input.disabled=false});sync();
+                }finally{isSending=false;scrollToBottom()}
+            });
+            form.append(submit,cancel,status);
+            messageContent.appendChild(form);
+            scrollToBottom();
+        }
+
+        function renderOrderOptions(botTextElement, orderItems, context) {
+            const messageContent = botTextElement && botTextElement.closest('.message-content');
+            if (!messageContent || !Array.isArray(orderItems)) return;
+            const existing = messageContent.querySelector('.order-selector');
+            if (existing) existing.remove();
+
+            const selector = document.createElement('div');
+            selector.className = 'order-selector';
+            const title = document.createElement('div');
+            title.className = 'order-selector-title';
+            title.textContent = '请选择要办理的订单';
+            selector.appendChild(title);
+
+            orderItems.forEach(item => {
+                if (!item || typeof item.order_id !== 'string' || !item.order_id.trim()) return;
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'order-card';
+                card.dataset.orderId = item.order_id;
+
+                const details = document.createElement('span');
+                details.className = 'order-card-details';
+                const product = document.createElement('span');
+                product.className = 'order-card-product';
+                product.textContent = `${item.order_id} · ${item.product || '商品'}`;
+                const meta = document.createElement('span');
+                meta.className = 'order-card-meta';
+                const amount = Number.isFinite(Number(item.amount)) ? `¥${Number(item.amount).toFixed(2)}` : '金额未知';
+                meta.textContent = `${item.status || '状态未知'} · ${amount}`;
+                details.append(product, meta);
+                const action = document.createElement('span');
+                action.className = 'order-card-action';
+                action.textContent = '选择';
+                card.append(details, action);
+
+                card.addEventListener('click', async () => {
+                    if (context && context.sessionId && context.sessionId !== currentSessionId) {
+                        showError('请先切回这张订单卡片所属的会话');
+                        return;
+                    }
+                    if (isSending) return;
+                    if (card.disabled) return;
+                    if (card.dataset.selectionAccepted === 'true') {
+                        card.disabled = true;
+                        action.textContent = '续跑中…';
+                        try {
+                            await resumeOrderSelection(item.order_id, context);
+                            action.textContent = '已选择';
+                        } catch (error) {
+                            card.disabled = false;
+                            card.classList.add('selected');
+                            action.textContent = '重试续跑';
+                            console.error('续跑订单流程失败:', error);
+                            showError('订单流程继续失败，请点击重试续跑');
+                        }
+                        return;
+                    }
+                    selector.querySelectorAll('.order-card').forEach(other => { other.disabled = true; });
+                    card.classList.add('selected');
+                    action.textContent = '处理中…';
+                    try {
+                        const response = await fetch(`${CONFIG.apiBase}/api/chat/order-selection`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ session_id: context.sessionId || currentSessionId, order_id: item.order_id })
+                        });
+                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                        const result = await response.json();
+                        if (!result || result.status !== 'accepted') throw new Error('订单选择未确认');
+                        card.dataset.selectionAccepted = 'true';
+                        action.textContent = '已选择';
+                        context.selectedOrderId = item.order_id;
+                        await resumeOrderSelection(item.order_id, context);
+                    } catch (error) {
+                        if (card.dataset.selectionAccepted === 'true') {
+                            card.disabled = false;
+                            card.classList.add('selected');
+                            action.textContent = '重试续跑';
+                            console.error('续跑订单流程失败:', error);
+                            showError('订单流程继续失败，请点击重试续跑');
+                            return;
+                        }
+                        card.disabled = false;
+                        card.classList.remove('selected');
+                        action.textContent = '重试';
+                        selector.querySelectorAll('.order-card').forEach(other => {
+                            if (other !== card && !other.classList.contains('selected')) other.disabled = false;
+                        });
+                        console.error('订单选择失败:', error);
+                        showError('订单选择失败，请点击重试');
+                    }
+                });
+                selector.appendChild(card);
+            });
+            if (selector.querySelector('.order-card')) {
+                messageContent.appendChild(selector);
+                scrollToBottom();
+            }
+        }
+
+        async function resumeOrderSelection(orderId, context) {
+            const sessionId = context.sessionId || currentSessionId;
+            if (sessionId !== currentSessionId) throw new Error('请切回原会话后继续');
+            context.selectedOrderId = orderId;
+            context.evidenceAccepted = false;
+            context.citations = [];
+            context.returnForm = null;
+            isSending = true;
+            showTypingIndicator();
+            const botTextElement = addBotMessage();
+            const streamRenderer = createStreamRenderer(botTextElement);
+            try {
+                const response = await fetch(`${CONFIG.apiBase}/api/chat/stream`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ session_id: sessionId, order_id: orderId, visitor_id: visitorId })
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+                let streamError = null;
+                let completed = false;
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop();
+                    for (const line of lines) {
+                        if (!line.startsWith('data: ')) continue;
+                        try {
+                            const data = JSON.parse(line.substring(6));
+                            if (data.type === 'error') {
+                                streamError = new Error(data.message || '订单处理失败，请重试');
+                            } else if (data.type === 'workflow_stage') {
+                                if (data.route) context.route = data.route;
+                                if (data.stage === 'confidence_gate') context.evidenceAccepted = data.status === 'accepted';
+                            } else if (data.type === 'chunk' && data.content) {
+                                hideTypingIndicator();
+                                streamRenderer.push(data.content);
+                            } else if (data.type === 'return_form') {
+                                context.returnForm=data;
+                            } else if (data.type === 'ticket_preview') {
+                                renderTicketPreview(botTextElement, data, sessionId);
+                            } else if (data.type === 'action_options') {
+                                renderWorkflowActions(botTextElement, Array.isArray(data.items) ? data.items : [], context);
+                            } else if (data.type === 'citations') {
+                                context.citations = Array.isArray(data.items) ? data.items : [];
+                            } else if (data.type === 'done') {
+                                completed = true;
+                                await streamRenderer.finish();
+                                if (data.assistant_message_id) botTextElement.dataset.messageId = String(data.assistant_message_id);
+                                await finalizeBotMessage(botTextElement, context.citations || []);
+                                if (context.returnForm && context.evidenceAccepted) {
+                                    renderRefundReasonForm(botTextElement, context);
+                                }
+                                void loadConversations();
+                            }
+                        } catch (error) {
+                            console.error('解析续跑消息失败:', error, line);
+                        }
+                    }
+                }
+                if (streamError) throw streamError;
+                if (!completed) throw new Error('订单处理未完成，请重试');
+                hideTypingIndicator();
+            } catch (error) {
+                hideTypingIndicator();
+                console.error('续跑订单流程失败:', error);
+                showError('订单流程继续失败，请重试');
+                throw error;
+            } finally {
+                isSending = false;
+            }
+        }
+
+        function buildTicketDescription(context, responseText) {
+            const parts = [context && context.userMessage, responseText]
+                .map(value => String(value || '').trim())
+                .filter(Boolean);
+            return parts.join('\n\n') || '用户请求建工单';
+        }
+
+        function renderTicketPreview(botTextElement, preview, sessionId) {
+            const messageContent = botTextElement && botTextElement.closest('.message-content');
+            if (!messageContent || !preview || !preview.tool_call_id) return;
+            const existingCard = messageContent.querySelector('.ticket-preview-card');
+            if (existingCard && existingCard.dataset.toolCallId === String(preview.tool_call_id)) return;
+
+            const card = document.createElement('div');
+            card.className = 'ticket-preview-card';
+            card.dataset.toolCallId = String(preview.tool_call_id);
+
+            const title = document.createElement('div');
+            title.className = 'ticket-preview-title';
+            title.textContent = '工单预览';
+
+            const typeField = document.createElement('div');
+            typeField.className = 'ticket-preview-field';
+            const typeLabel = document.createElement('span');
+            typeLabel.className = 'ticket-preview-label';
+            typeLabel.textContent = '工单类型';
+            const typeValue = document.createElement('span');
+            typeValue.className = 'ticket-preview-value';
+            const ticketType = String(preview.ticket_type || 'other');
+            typeValue.textContent = TICKET_TYPE_LABELS[String(preview.ticket_type || 'other')] || TICKET_TYPE_LABELS.other;
+            typeField.append(typeLabel, typeValue);
+
+            const descriptionField = document.createElement('div');
+            descriptionField.className = 'ticket-preview-field';
+            const descriptionLabel = document.createElement('span');
+            descriptionLabel.className = 'ticket-preview-label';
+            descriptionLabel.textContent = '问题描述';
+            const descriptionValue = document.createElement('span');
+            descriptionValue.className = 'ticket-preview-value';
+            descriptionValue.textContent = String(preview.description || '未提供问题描述');
+            descriptionField.append(descriptionLabel, descriptionValue);
+
+            const actions = document.createElement('div');
+            actions.className = 'ticket-preview-actions';
+            const confirmButton = document.createElement('button');
+            confirmButton.type = 'button';
+            confirmButton.className = 'workflow-action-btn';
+            confirmButton.setAttribute('data-action', 'confirm-ticket');
+            confirmButton.textContent = '确认提交';
+            const cancelButton = document.createElement('button');
+            cancelButton.type = 'button';
+            cancelButton.className = 'workflow-action-btn';
+            cancelButton.setAttribute('data-action', 'cancel-ticket');
+            cancelButton.textContent = '取消';
+            actions.append(confirmButton, cancelButton);
+
+            const status = document.createElement('div');
+            status.className = 'ticket-preview-status';
+            status.textContent = '请确认是否提交工单';
+            const buttons = [confirmButton, cancelButton];
+            const settle = async decision => {
+                if (isSending) return;
+                if (sessionId && sessionId !== currentSessionId) {
+                    showError('请先切回这张工单预览所属的会话');
+                    return;
+                }
+                if (card.dataset.resolved === 'true') return;
+                card.dataset.resolved = 'true';
+                buttons.forEach(button => { button.disabled = true; });
+                status.textContent = decision === 'cancel' ? '正在取消建单…' : '正在提交工单…';
+                try {
+                    await resumeTicketConfirmation(
+                        preview,
+                        sessionId || currentSessionId,
+                        decision
+                    );
+                    status.textContent = decision === 'cancel' ? '已取消建单' : '已提交工单';
+                } catch (error) {
+                    status.textContent = decision === 'cancel'
+                        ? '取消建单失败，请稍后重试'
+                        : '提交工单失败，请稍后重试';
+                }
+            };
+            confirmButton.addEventListener('click', () => { void settle('confirm'); });
+            cancelButton.addEventListener('click', () => { void settle('cancel'); });
+
+            card.append(title, typeField, descriptionField, actions, status);
+            messageContent.appendChild(card);
+            scrollToBottom();
+            return card;
+        }
+
+        function renderTicketFields(botTextElement, missing, options) {
+            const draftSessionId = currentSessionId;
+            const messageContent = botTextElement && botTextElement.closest('.message-content');
+            if (!messageContent || messageContent.querySelector('.ticket-fields-card')) return;
+
+            const card = document.createElement('div');
+            card.className = 'ticket-fields-card';
+            const title = document.createElement('strong');
+            title.textContent = '请补充工单信息';
+            card.appendChild(title);
+
+            let typeSelect = null;
+            if (Array.isArray(missing) && missing.includes('ticket_type')) {
+                const label = document.createElement('label');
+                label.textContent = '工单类型';
+                typeSelect = document.createElement('select');
+                typeSelect.name = 'ticket_type';
+                const placeholder = document.createElement('option');
+                placeholder.value = '';
+                placeholder.textContent = '请选择工单类型';
+                typeSelect.appendChild(placeholder);
+                (Array.isArray(options) ? options : []).forEach(item => {
+                    if (!item || !item.value) return;
+                    const option = document.createElement('option');
+                    option.value = String(item.value);
+                    option.textContent = String(item.label || item.value);
+                    option.textContent = TICKET_TYPE_LABELS[String(item.value)] || String(item.label || item.value);
+                    typeSelect.appendChild(option);
+                });
+                card.append(label, typeSelect);
+            }
+
+            let descriptionInput = null;
+            if (Array.isArray(missing) && missing.includes('description')) {
+                const label = document.createElement('label');
+                label.textContent = '问题描述';
+                descriptionInput = document.createElement('textarea');
+                descriptionInput.name = 'ticket_description';
+                descriptionInput.placeholder = '请描述需要客服处理的问题';
+                card.append(label, descriptionInput);
+            }
+
+            const submit = document.createElement('button');
+            submit.type = 'button';
+            submit.className = 'workflow-action-btn';
+            submit.textContent = '继续提交信息';
+            const status = document.createElement('div');
+            status.className = 'ticket-preview-status';
+            submit.addEventListener('click', () => {
+                if (isSending) return;
+                if (draftSessionId !== currentSessionId) {
+                    showError('请先切回这张工单卡片所属的会话');
+                    return;
+                }
+                const ticketType = typeSelect ? typeSelect.value : '';
+                const description = descriptionInput ? descriptionInput.value.trim() : '';
+                if ((typeSelect && !ticketType) || (descriptionInput && !description)) {
+                    status.textContent = '请补充必填信息后继续';
+                    return;
+                }
+                submit.disabled = true;
+                card.dataset.submitted = 'true';
+                const typeLabelDisplay = ticketType
+                    ? `\u5de5\u5355\u7c7b\u578b\uff1a${TICKET_TYPE_LABELS[ticketType] || ticketType}`
+                    : '';
+                const descriptionLabel = description ? `问题描述：${description}` : '';
+                sendMessage([typeLabelDisplay, descriptionLabel].filter(Boolean).join('，'));
+            });
+            card.append(submit, status);
+            messageContent.appendChild(card);
+            scrollToBottom();
+        }
+
+        async function resumeTicketConfirmation(preview, sessionId, decision) {
+            isSending = true;
+            showTypingIndicator();
+            const botTextElement = addBotMessage();
+            const streamRenderer = createStreamRenderer(botTextElement);
+            let toolCalls = [];
+            let citations = [];
+            let streamError = null;
+            try {
+                const response = await fetch(`${CONFIG.apiBase}/api/chat/ticket-resume`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        tool_call_id: preview.tool_call_id,
+                        decision: decision === 'cancel' ? 'cancel' : 'confirm'
+                    })
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop();
+                    for (const line of lines) {
+                        if (!line.startsWith('data: ')) continue;
+                        try {
+                            const data = JSON.parse(line.substring(6));
+                            if (data.type === 'chunk' && data.content) {
+                                hideTypingIndicator();
+                                streamRenderer.push(data.content);
+                            } else if (data.type === 'tool_call') {
+                                toolCalls.push({ tool: data.tool });
+                            } else if (data.type === 'tool_result') {
+                                console.log('工单确认结果:', data.tool, data.result);
+                            } else if (data.type === 'citations') {
+                                citations = Array.isArray(data.items) ? data.items : [];
+                            } else if (data.type === 'error') {
+                                streamError = new Error(
+                                    String(data.message || data.error || '工单确认失败')
+                                );
+                                break;
+                            } else if (data.type === 'done') {
+                                await streamRenderer.finish();
+                                if (data.assistant_message_id) botTextElement.dataset.messageId = String(data.assistant_message_id);
+                                if (toolCalls.length > 0) {
+                                    const messageDiv = botTextElement.closest('.message.bot');
+                                    if (messageDiv) toolCalls.forEach(call => addToolBadge(messageDiv, call.tool));
+                                    toolCalls = [];
+                                }
+                                await finalizeBotMessage(botTextElement, citations);
+                                void loadConversations();
+                            }
+                        } catch (error) {
+                            console.error('解析工单确认消息失败:', error, line);
+                        }
+                    }
+                    if (streamError) throw streamError;
+                }
+            } catch (error) {
+                hideTypingIndicator();
+                console.error('工单确认失败:', error);
+                showError('工单确认失败，请稍后重试');
+                throw error;
+            } finally {
+                hideTypingIndicator();
+                isSending = false;
+            }
+        }
+
+        function showTicketConfirmation(button, actions, context, option) {
+            if (button.disabled || actions.querySelector('[data-action-status="ticket-confirm"]')) return;
+            button.disabled = true;
+
+            const confirmation = document.createElement('div');
+            confirmation.className = 'workflow-action-status';
+            confirmation.dataset.actionStatus = 'ticket-confirm';
+            const prompt = document.createElement('span');
+            prompt.textContent = '确认创建工单？';
+            const confirmButton = document.createElement('button');
+            confirmButton.type = 'button';
+            confirmButton.className = 'workflow-action-btn';
+            confirmButton.textContent = '确认创建';
+            const cancelButton = document.createElement('button');
+            cancelButton.type = 'button';
+            cancelButton.className = 'workflow-action-btn';
+            cancelButton.textContent = '取消';
+            confirmButton.addEventListener('click', () => {
+                confirmation.remove();
+                button.dataset.actionState = 'submitting';
+                createTicketFromAction(button, actions, context, option);
+            }, { once: true });
+            cancelButton.addEventListener('click', () => {
+                confirmation.remove();
+                button.disabled = false;
+            }, { once: true });
+            confirmation.append(prompt, confirmButton, cancelButton);
+            actions.appendChild(confirmation);
+            scrollToBottom();
+        }
+
+        async function createTicketFromAction(button, actions, context, option) {
+            if (button.disabled && button.dataset.actionState !== 'submitting') return;
+            button.disabled = true;
+            try {
+                const response = await fetch(
+                    `${CONFIG.apiBase}/api/chat/actions/create-ticket`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            session_id: currentSessionId,
+                            description: buildTicketDescription(
+                                context,
+                                context && context.botTextElement ? context.botTextElement.textContent : ''
+                            ),
+                            ticket_type: option.ticket_type || 'complaint',
+                            visitor_id: visitorId
+                        })
+                    }
+                );
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const result = await response.json();
+                if (!result || !result.ticket_no) throw new Error('工单号缺失');
+
+                const status = createWorkflowActionStatus(`工单已创建：${result.ticket_no}`);
+                status.dataset.actionStatus = 'create_ticket';
+                actions.appendChild(status);
+                scrollToBottom();
+            } catch (error) {
+                button.disabled = false;
+                console.error('创建工单失败:', error);
+                showError('工单创建失败，请稍后重试');
+            }
+        }
+
+        function enhanceCitationLinks(element, citations) {
+            const citationMap = new Map(
+                citations.map(item => [Number(item.citation), item])
+            );
+            if (citationMap.size === 0) return;
+
+            const walker = document.createTreeWalker(
+                element,
+                NodeFilter.SHOW_TEXT
+            );
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+            textNodes.forEach(node => {
+                const text = node.nodeValue || '';
+                const pattern = /\[(\d+)\]/g;
+                let match;
+                let lastIndex = 0;
+                let changed = false;
+                const fragment = document.createDocumentFragment();
+
+                while ((match = pattern.exec(text)) !== null) {
+                    const citation = citationMap.get(Number(match[1]));
+                    if (!citation) continue;
+                    changed = true;
+                    fragment.appendChild(document.createTextNode(
+                        text.slice(lastIndex, match.index)
+                    ));
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'citation-link';
+                    button.textContent = match[0];
+                    button.dataset.chunkId = String(citation.chunk_id);
+                    button.setAttribute(
+                        'aria-label',
+                        `查看引用 ${citation.citation} 的知识来源`
+                    );
+                    button.addEventListener('click', () => {
+                        openSourcePanel(citation.chunk_id);
+                    });
+                    fragment.appendChild(button);
+                    lastIndex = pattern.lastIndex;
+                }
+
+                if (changed) {
+                    fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+                    node.replaceWith(fragment);
+                }
+            });
+        }
+
+        function readFeedbackRecords() {
+            try {
+                const records = JSON.parse(
+                    localStorage.getItem(FEEDBACK_STORAGE_KEY) || '[]'
+                );
+                return Array.isArray(records) ? records : [];
+            } catch (error) {
+                console.warn('反馈记录读取失败，已使用空记录');
+                return [];
+            }
+        }
+
+        function writeFeedbackRecord(record) {
+            const records = readFeedbackRecords();
+            if (!records.some(item => item.messageId === record.messageId)) {
+                records.push(record);
+                localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(records));
+            }
+        }
+
+        async function sha256(value) {
+            const bytes = new TextEncoder().encode(value);
+            const digest = await crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(digest))
+                .map(byte => byte.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        async function submitNegativeFeedback(messageId) {
+            const response = await fetch(`${CONFIG.apiBase}/api/feedback`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message_id: Number(messageId), rating: 'down', visitor_id: visitorId })
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        }
+
+        async function addFeedbackControls(element) {
+            const answerText = element.textContent || '';
+            if (!answerText.trim()) return;
+
+            const messageContent = element.closest('.message-content');
+            if (!messageContent || messageContent.querySelector('.message-feedback')) {
+                return;
+            }
+
+            try {
+                const feedbackSessionId = currentSessionId;
+                const messageId = element.dataset.messageId || `${currentSessionId}:${await sha256(answerText)}`;
+                const existing = readFeedbackRecords().find(
+                    item => item.sessionId === feedbackSessionId && item.messageId === messageId
+                );
+                const controls = document.createElement('div');
+                controls.className = 'message-feedback';
+                controls.setAttribute('role', 'group');
+                controls.setAttribute('aria-label', '对本条回复给予反馈');
+
+                const positive = createFeedbackButton('up', '👍', '满意');
+                const negative = createFeedbackButton('down', '👎', '不满意');
+                negative.hidden = !element.dataset.messageId;
+                const status = document.createElement('span');
+                status.className = 'feedback-status';
+                status.setAttribute('role', 'status');
+
+                const lock = rating => {
+                    [positive, negative].forEach(button => {
+                        button.disabled = true;
+                        button.setAttribute(
+                            'aria-pressed',
+                            String(button.dataset.rating === rating)
+                        );
+                        button.classList.toggle(
+                            'selected',
+                            button.dataset.rating === rating
+                        );
+                    });
+                    status.textContent = '已反馈';
+                };
+
+                positive.addEventListener('click', () => {
+                    writeFeedbackRecord({
+                        sessionId: feedbackSessionId,
+                        messageId,
+                        rating: 'up',
+                        createdAt: new Date().toISOString()
+                    });
+                    lock('up');
+                }, { once: true });
+                negative.addEventListener('click', async () => {
+                    if (!element.dataset.messageId) {
+                        showError('这条旧消息暂不支持反馈');
+                        return;
+                    }
+                    positive.disabled = negative.disabled = true;
+                    try {
+                        await submitNegativeFeedback(element.dataset.messageId);
+                        writeFeedbackRecord({
+                            sessionId: feedbackSessionId,
+                            messageId,
+                            rating: 'down',
+                            createdAt: new Date().toISOString()
+                        });
+                        lock('down');
+                    } catch (error) {
+                        positive.disabled = negative.disabled = false;
+                        showError('反馈提交失败，请重试');
+                        console.debug('feedback submission failed', error);
+                    }
+                });
+
+                controls.append(positive, negative, status);
+                messageContent.appendChild(controls);
+                if (existing) lock(existing.rating);
+            } catch (error) {
+                console.error('反馈控件初始化失败:', error);
+            }
+        }
+
+        function createFeedbackButton(rating, icon, label) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'feedback-btn';
+            button.dataset.rating = rating;
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.setAttribute('focusable', 'false');
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', 'M1 21h4V9H1v12zm21-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L13.17 1 6.59 7.59C6.22 7.95 6 8.45 6 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z');
+            svg.appendChild(path);button.appendChild(svg);
+            button.title = label;
+            button.setAttribute('aria-label', label);
+            button.setAttribute('aria-pressed', 'false');
+            return button;
+        }
+
+        function setSourcePanelState(message) {
+            const body = document.getElementById('sourcePanelBody');
+            body.replaceChildren();
+            const state = document.createElement('div');
+            state.className = 'source-state';
+            state.textContent = message;
+            body.appendChild(state);
+        }
+
+        async function openSourcePanel(chunkId) {
+            const panel = document.getElementById('sourcePanel');
+            const backdrop = document.getElementById('sourcePanelBackdrop');
+            panel.classList.add('open');
+            backdrop.classList.add('open');
+            panel.setAttribute('aria-hidden', 'false');
+            setSourcePanelState('正在加载知识来源...');
+
+            try {
+                const response = await fetch(
+                    `${CONFIG.apiBase}/api/knowledge/chunks/${encodeURIComponent(chunkId)}`
+                );
+                if (response.status === 404) {
+                    setSourcePanelState('该知识来源不存在或已被移除。');
+                    return;
+                }
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                renderSourceContext(await response.json());
+            } catch (error) {
+                console.error('知识来源加载失败:', error);
+                setSourcePanelState('知识来源暂时无法加载，请稍后重试。');
+            }
+        }
+
+        function closeSourcePanel() {
+            const panel = document.getElementById('sourcePanel');
+            const backdrop = document.getElementById('sourcePanelBackdrop');
+            panel.classList.remove('open');
+            backdrop.classList.remove('open');
+            panel.setAttribute('aria-hidden', 'true');
+        }
+
+        function renderSourceContext(context) {
+            const body = document.getElementById('sourcePanelBody');
+            body.replaceChildren();
+            const current = context.current;
+
+            const path = document.createElement('div');
+            path.className = 'source-path';
+            path.textContent = current.section_path || '未标注章节';
+            const type = document.createElement('span');
+            type.className = 'source-type';
+            type.textContent = `内容类型：${current.content_type || '未标注'}`;
+            body.append(path, type, createSourceSection(current));
+
+            body.appendChild(createNeighborSection('前一块', context.previous));
+            body.appendChild(createNeighborSection('后一块', context.next));
+        }
+
+        function createSourceSection(source) {
+            const section = document.createElement('section');
+            section.className = 'source-section';
+            const question = document.createElement('div');
+            question.className = 'source-question';
+            question.textContent = source.question || '原文';
+            const answer = document.createElement('div');
+            answer.className = 'source-answer';
+            answer.textContent = source.answer || '';
+            section.append(question, answer);
+            return section;
+        }
+
+        function createNeighborSection(label, source) {
+            const details = document.createElement('details');
+            details.className = 'source-neighbor';
+            const summary = document.createElement('summary');
+            summary.textContent = source
+                ? `${label} · ${source.section_path || '未标注章节'}`
+                : `${label} · 无`;
+            details.appendChild(summary);
+            if (!source) {
+                details.disabled = true;
+                return details;
+            }
+            const content = document.createElement('div');
+            content.className = 'source-neighbor-content';
+            content.appendChild(createSourceSection(source));
+            details.appendChild(content);
+            return details;
+        }
+
+        function showTypingIndicator() {
+            if (!CONFIG.showTypingIndicator) return;
+
+            const container = document.getElementById('messagesContainer');
+            const indicator = document.createElement('div');
+            indicator.className = 'message bot';
+            indicator.id = 'typingIndicator';
+            indicator.innerHTML = `
+                <div class="message-avatar">${CONFIG.botAvatar}</div>
+                <div class="message-content">
+                    <div class="typing-indicator active">
+                        <span class="typing-status" style="color: var(--text-secondary)">正在处理，请稍候</span>
+                        <div class="typing-dots">
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                            <div class="typing-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.appendChild(indicator);
+            scrollToBottom();
+        }
+
+        function hideTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+
+        function updateTypingIndicatorStatus(message) {
+            const indicator = document.getElementById('typingIndicator');
+            const status = indicator && indicator.querySelector('.typing-status');
+            if (status && message) status.textContent = message;
+        }
+
+        function scrollToBottom() {
+            const container = document.getElementById('messagesContainer');
+            setTimeout(() => {
+                container.scrollTop = container.scrollHeight;
+            }, 50);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ========== 工具徽章 ==========
+
+        // 工具图标和名称映射
+        const TOOL_CONFIG = {
+            'query_order': { icon: '📦', name: '查询订单' },
+            'query_product': { icon: '🛍️', name: '查询商品' },
+            'query_logistics': { icon: '🚚', name: '查询物流' },
+            'query_faq': { icon: '💡', name: '知识库检索' },
+            'create_ticket': { icon: '📝', name: '创建工单' }
+        };
+
+        // 添加工具徽章
+        function addToolBadge(messageElement, toolName) {
+            const config = TOOL_CONFIG[toolName] || { icon: '🔧', name: toolName };
+
+            const badge = document.createElement('div');
+            badge.className = 'tool-badge';
+            badge.innerHTML = `
+                <span class="tool-icon">${config.icon}</span>
+                <span class="tool-name">${config.name}</span>
+            `;
+
+            const messageContent = messageElement.querySelector('.message-content');
+            if (messageContent) {
+                messageContent.appendChild(badge);
+            }
+        }
+
+        function showError(message) {
+            const toast = document.getElementById('errorToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function clearAllMessages() {
+            const container = document.getElementById('messagesContainer');
+            const sessionInfo = container.querySelector('.session-info');
+            container.innerHTML = '';
+            if (sessionInfo) {
+                container.appendChild(sessionInfo);
+            }
+        }
+
+        // ========== 欢迎消息 ==========
+
+        function showWelcomeMessage() {
+            if (!CONFIG.showWelcome) return;
+
+            const botTextElement = addBotMessage(true);
+            botTextElement.textContent = CONFIG.welcomeMessage;
+            botTextElement.classList.remove('is-empty');
+
+            if (CONFIG.quickReplies && CONFIG.quickReplies.length > 0) {
+                const welcomeCard = botTextElement.parentElement;
+                const actionsDiv = document.createElement('div');
+                actionsDiv.className = 'welcome-actions';
+
+                CONFIG.quickReplies.slice(0, 4).forEach(reply => {
+                    const btn = document.createElement('button');
+                    btn.className = 'welcome-btn';
+                    btn.innerHTML = `<span>${reply.icon}</span><span>${reply.text}</span>`;
+                    btn.onclick = () => handleQuickReply(reply.text);
+                    actionsDiv.appendChild(btn);
+                });
+
+                welcomeCard.appendChild(actionsDiv);
+            }
+        }
+
+        // ========== 快捷回复 ==========
+
+        function initQuickReplies() {
+            if (!CONFIG.showQuickReplies || !CONFIG.quickReplies) return;
+
+            const container = document.getElementById('quickReplies');
+            container.innerHTML = '';
+
+            CONFIG.quickReplies.forEach(reply => {
+                const btn = document.createElement('button');
+                btn.className = 'quick-reply-btn';
+                btn.innerHTML = `<span>${reply.icon}</span><span>${reply.text}</span>`;
+                btn.onclick = () => handleQuickReply(reply.text);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleQuickReply(text) {
+            const input = document.getElementById('messageInput');
+            input.value = text;
+            handleSend();
+        }
+
+        // ========== 发送消息 ==========
+
+        async function sendMessage(text) {
+            if (!text.trim() || isSending) {
+                return;
+            }
+
+            isSending = true;
+
+            // 添加用户消息
+            addUserMessage(text);
+
+            // 显示输入状态
+            showTypingIndicator();
+
+            // 创建机器人消息容器
+            const botTextElement = addBotMessage();
+            const streamRenderer = createStreamRenderer(botTextElement);
+
+            // 工具调用状态变量（支持多个工具调用）
+            let toolCalls = [];
+            let citations = [];
+            const actionContext = {
+                sessionId: currentSessionId,
+                userMessage: text,
+                botTextElement
+            };
+
+            // 构建 SSE URL
+            const url = `${CONFIG.apiBase}/api/chat/stream`;
+
+            try {
+                // 使用 fetch + POST 请求（避免 URL 长度限制）
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        session_id: currentSessionId,
+                            message: text,
+                            visitor_id: visitorId
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                // 读取流式响应
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                // 超时检测（60秒）
+                const timeout = setTimeout(() => {
+                    reader.cancel();
+                    hideTypingIndicator();
+                    showError('响应超时，请重试');
+                    isSending = false;
+                }, 60000);
+
+                while (true) {
+                    const { done, value } = await reader.read();
+
+                    if (done) {
+                        clearTimeout(timeout);
+                        break;
+                    }
+
+                    // 解码并追加到缓冲区
+                    buffer += decoder.decode(value, { stream: true });
+
+                    // 按行分割 SSE 数据
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop(); // 保留最后一个不完整的行
+
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            try {
+                                const data = JSON.parse(line.substring(6));
+
+                                if (data.type === 'status') {
+                                    updateTypingIndicatorStatus(data.message || '正在处理，请稍候');
+                                }
+
+                                else if (data.type === 'workflow_stage') {
+                                    if (data.stage === 'route_intent') actionContext.route = data.route;
+                                    if (data.stage === 'confidence_gate') actionContext.evidenceAccepted = data.status === 'accepted';
+                                    const stageMessages = {
+                                        resolve_reference: '正在理解问题',
+                                        classify_intent: '正在判断问题类型',
+                                        route_intent: '正在安排处理方式',
+                                        knowledge_retrieval: '正在检索知识库',
+                                        confidence_gate: '正在核对检索结果',
+                                        agent_node: '正在组织回答',
+                                        log_event: '正在整理结果'
+                                    };
+                                    updateTypingIndicatorStatus(
+                                        stageMessages[data.stage] || '正在处理，请稍候'
+                                    );
+                                }
+
+                                else if (data.type === 'tool_call') {
+                                    // 记录工具调用（支持多个）
+                                    toolCalls.push({
+                                        tool: data.tool,
+                                        args: data.args
+                                    });
+                                    console.log('工具调用:', data.tool, data.args);
+                                }
+
+                                else if (data.type === 'tool_result') {
+                                    // 工具执行完成
+                                    console.log('工具结果:', data.tool, data.result);
+                                }
+
+                                else if (data.type === 'citations') {
+                                    citations = Array.isArray(data.items) ? data.items : [];
+                                }
+
+                                else if (data.type === 'action_options') {
+                                    renderWorkflowActions(
+                                        botTextElement,
+                                        Array.isArray(data.items) ? data.items : [],
+                                        actionContext
+                                    );
+                                }
+
+                                else if (data.type === 'ticket_preview') {
+                                    renderTicketPreview(botTextElement, data, currentSessionId);
+                                }
+
+                                else if (data.type === 'ticket_fields') {
+                                    renderTicketFields(
+                                        botTextElement,
+                                        Array.isArray(data.missing) ? data.missing : [],
+                                        Array.isArray(data.options) ? data.options : []
+                                    );
+                                }
+
+                                else if (data.type === 'return_form') {
+                                    actionContext.returnForm=data;
+                                }
+
+                                else if (data.type === 'order_options') {
+                                    renderOrderOptions(
+                                        botTextElement,
+                                        Array.isArray(data.items) ? data.items : [],
+                                        actionContext
+                                    );
+                                }
+
+                                else if (data.type === 'chunk' && data.content) {
+                                    // 隐藏输入状态
+                                    hideTypingIndicator();
+
+                                    // 追加文本块
+                                    streamRenderer.push(data.content);
+                                }
+
+                                else if (data.type === 'done') {
+                                    // 完成接收
+                                    clearTimeout(timeout);
+                                    await streamRenderer.finish();
+                                    if (data.assistant_message_id) botTextElement.dataset.messageId = String(data.assistant_message_id);
+
+                                    // 如果有工具调用，显示所有工具徽章
+                                    if (toolCalls.length > 0) {
+                                        const messageDiv = botTextElement.closest('.message.bot');
+                                        if (messageDiv) {
+                                            toolCalls.forEach(tc => {
+                                                addToolBadge(messageDiv, tc.tool);
+                                            });
+                                        }
+                                        toolCalls = [];
+                                    }
+
+                                    await finalizeBotMessage(botTextElement, citations);
+                                    if (actionContext.returnForm && actionContext.evidenceAccepted) {
+                                        renderRefundReasonForm(botTextElement, actionContext);
+                                    }
+                                    void loadConversations();
+                                    isSending = false;
+                                }
+                            } catch (e) {
+                                console.error('解析消息失败:', e, line);
+                            }
+                        }
+                    }
+                }
+
+                // 确保状态重置
+                hideTypingIndicator();
+                if (isSending) {
+                    isSending = false;
+                }
+
+            } catch (error) {
+                hideTypingIndicator();
+                console.error('发送消息失败:', error);
+                showError(`发送失败: ${error.message}`);
+                isSending = false;
+            }
+        }
+
+        // ========== UI 交互 ==========
+
+        function handleSend() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+
+            if (!text || isSending) {
+                return;
+            }
+
+            // 清空输入框
+            input.value = '';
+            input.style.height = 'auto';
+
+            // 禁用发送按钮
+            const sendBtn = document.getElementById('sendBtn');
+            sendBtn.disabled = true;
+
+            // 发送消息
+            sendMessage(text).finally(() => {
+                sendBtn.disabled = false;
+                input.focus();
+            });
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                handleSend();
+            }
+        }
+
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        function handleClear() {
+            if (confirm('确定清空当前对话吗？')) {
+                clearAllMessages();
+                currentSessionId = createNewSession(true);
+                updateSessionDisplay();
+                showWelcomeMessage();
+            }
+        }
+
+        // ========== 初始化 ==========
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 初始化会话显示
+            updateSessionDisplay();
+
+            // 显示欢迎消息
+            showWelcomeMessage();
+
+            // 初始化快捷回复
+            initQuickReplies();
+
+            // 聚焦输入框
+            const newConversationButton = document.getElementById('newConversationBtn');
+            if (newConversationButton) newConversationButton.addEventListener('click', startNewConversation);
+            loadConversations();
+            document.getElementById('messageInput').focus();
+
+            document.getElementById('sourceCloseBtn').addEventListener(
+                'click', closeSourcePanel
+            );
+            document.getElementById('sourcePanelBackdrop').addEventListener(
+                'click', closeSourcePanel
+            );
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') closeSourcePanel();
+            });
+
+            console.log('小阳智能客服已启动');
+            console.log('API地址:', CONFIG.apiBase);
+        });
+    </script>
+</body>
+</html>

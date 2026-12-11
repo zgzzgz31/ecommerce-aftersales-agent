@@ -1,0 +1,8 @@
+{"case_id":"policy-paraphrase-01","label":"paraphrase","category":"policy","question":"退货商品需要满足哪些条件？","candidate":"商品退货要符合什么要求？","rationale":"都询问发起退货必须满足的条件。"}
+{"case_id":"policy-negative-01","label":"non_paraphrase","category":"policy","question":"超过七天还能申请退货吗？","candidate":"退款申请通过后多久到账？","rationale":"前者问退货资格，后者问退款处理时效，答案和处理阶段不同。"}
+{"case_id":"product-paraphrase-01","label":"paraphrase","category":"product","question":"这款耳机支持蓝牙连接吗？","candidate":"耳机可以通过蓝牙配对使用吗？","rationale":"都询问耳机是否支持蓝牙连接。"}
+{"case_id":"product-negative-01","label":"non_paraphrase","category":"product","question":"耳机防水等级是多少？","candidate":"耳机支持蓝牙几代？","rationale":"前者问防水规格，后者问无线协议版本。"}
+{"case_id":"aftersales-paraphrase-01","label":"paraphrase","category":"after_sales","question":"商品坏了要怎么申请维修？","candidate":"产品出现故障后怎样报修？","rationale":"都询问商品故障后的维修申请流程。"}
+{"case_id":"aftersales-negative-01","label":"non_paraphrase","category":"after_sales","question":"维修一般要花多少天？","candidate":"维修服务收费标准是什么？","rationale":"前者问维修时长，后者问服务费用。"}
+{"case_id":"policy-paraphrase-02","label":"paraphrase","category":"policy","question":"退款会退回到哪里？","candidate":"退款原路返回吗？","rationale":"都询问退款最终退回的渠道。"}
+{"case_id":"policy-negative-02","label":"non_paraphrase","category":"policy","question":"退款什么时候到账？","candidate":"退款可以退到银行卡吗？","rationale":"前者问到账时间，后者问可用退款渠道。"}

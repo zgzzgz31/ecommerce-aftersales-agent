@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "health_ready": true,
+  "artifact_status": "human_reviewed_candidate",
+  "health_production_ready": false,
+  "worker_processed": false,
+  "before_topic_rows": 0,
+  "after_topic_rows": 0,
+  "queued_job_ids": [
+    40
+  ]
+}
